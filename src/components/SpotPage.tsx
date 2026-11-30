@@ -49,6 +49,39 @@ export default function SpotPage({ t, onBook }: { t: Tour; onBook: (id: CourseId
             <p className="text-[13px] text-gray-600">강원특별자치도 평창군 {t.where}</p>
           </div>
           <p className="mt-6 text-[16px] leading-relaxed text-gray-800">{t.desc}</p>
+
+          {/* 기대 vs 현실 */}
+          <div className="mt-8 grid gap-3 sm:grid-cols-2">
+            <div className="card-shadow bg-panel px-4 py-3.5">
+              <p className="text-[12px] font-bold text-gray-500">고객님이 상상한 스위스</p>
+              <p className="mt-1 text-[14px] text-gray-500 line-through decoration-gray-400">{t.expect}</p>
+            </div>
+            <div className="card-shadow border-l-4 border-brand bg-white px-4 py-3.5">
+              <p className="text-[12px] font-bold text-brand">실제로 보게 될 평창</p>
+              <p className="mt-1 text-[14px] font-medium">{t.reality}</p>
+            </div>
+          </div>
+
+          {/* 투어 진행 순서 */}
+          <h2 className="mt-8 text-[17px] font-bold">투어 진행 순서</h2>
+          <ol className="mt-3">
+            {t.program.map((x, n) => (
+              <li key={x} className="relative flex gap-3 pb-4 last:pb-0">
+                {n < t.program.length - 1 && <span className="absolute left-[11px] top-6 h-[calc(100%-20px)] w-px bg-[#c9d6e8]" />}
+                <span className="z-10 flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white" style={{ background: t.pinColor === '#fdd835' ? '#e0a800' : t.pinColor }}>
+                  {n + 1}
+                </span>
+                <span className="pt-0.5 text-[14px] text-gray-800">{x}</span>
+              </li>
+            ))}
+          </ol>
+
+          {/* 가이드 한마디 */}
+          <figure className="mt-8 rounded bg-[#eef5fc] px-5 py-4">
+            <blockquote className="text-[15px] font-medium leading-relaxed text-gray-800">“{t.guideSays}”</blockquote>
+            <figcaption className="mt-2 text-[12px] font-bold text-brand">— 담당 가이드 {t.guide}</figcaption>
+          </figure>
+
           <h2 className="mt-8 text-[17px] font-bold">알아두세요</h2>
           <ul className="mt-2 space-y-1.5 text-[14px]">
             {t.tips.map((x) => (
