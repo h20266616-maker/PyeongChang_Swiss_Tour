@@ -1,4 +1,4 @@
-﻿import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { ExternalLink, Hand, MapPin, Minus, Plus } from 'lucide-react';
 import { KAKAO_MAP_KEY } from '../config';
 import { MAP_ROUTES, TOURS, type MapRoute, type MapSpot } from '../content';
