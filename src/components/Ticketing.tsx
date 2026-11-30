@@ -71,8 +71,13 @@ export const Ticket = forwardRef<HTMLDivElement, { t: TicketData; stamped: boole
       {/* 본권 */}
       <div className="relative flex-1">
         <div className="flex items-center justify-between bg-gradient-to-r from-[#1f6fb5] to-[#3fc6d8] px-4 py-2 text-white md:px-5">
-          <span className="text-[12px] font-extrabold tracking-wide md:text-[13px]">평스투어 · BOARDING PASS</span>
-          <span className="text-[11px] font-semibold opacity-90">평스투어 탑승권</span>
+          <span className="flex items-center gap-2">
+            <span className="rounded bg-white px-1.5 py-0.5">
+              <img src="/logo/logo-horizontal.png" alt="평스투어" className="h-[16px] w-auto md:h-[18px]" />
+            </span>
+            <span className="text-[12px] font-extrabold tracking-wide md:text-[13px]">BOARDING PASS</span>
+          </span>
+          <span className="text-[11px] font-semibold opacity-90">탑승권</span>
         </div>
         <div className="grid grid-cols-[1fr_auto_1.2fr] items-center gap-2 px-4 pt-4 md:px-5">
           <div>
@@ -129,7 +134,7 @@ export const Ticket = forwardRef<HTMLDivElement, { t: TicketData; stamped: boole
       {/* 꼬리표 */}
       <div className="flex flex-col justify-between gap-2 bg-[#dff1fb] px-4 py-3 sm:w-[170px] md:w-[180px]">
         <div>
-          <p className="text-[11px] font-extrabold tracking-wide text-navy">평스투어</p>
+          <img src="/logo/logo-horizontal.png" alt="평스투어" className="h-[16px] w-auto" />
           <p className="mt-1 text-[14px] font-bold">{t.name || '익명의 여행자'}</p>
           <p className="text-[11px] font-semibold text-gray-600">{t.course}</p>
           <p className="text-[11px] font-semibold text-gray-600">{t.date}</p>
@@ -161,6 +166,7 @@ function loadImg(src: string) {
 /** 티켓 이미지를 배경 위에 올린 캔버스 (PDF: 흰 A4 가로, 스토리: 남색 9:16) */
 async function compose(src: string, kind: 'pdf' | 'story', course: string) {
   const img = await loadImg(src);
+  const logo = await loadImg('/logo/logo-horizontal.png').catch(() => null);
   const [W, H] = kind === 'pdf' ? [2480, 1754] : [1080, 1920];
   const c = document.createElement('canvas');
   c.width = W;
@@ -178,9 +184,10 @@ async function compose(src: string, kind: 'pdf' | 'story', course: string) {
   const y = kind === 'pdf' ? 330 : (H - h) / 2 + 40;
   g.textAlign = 'center';
   if (kind === 'pdf') {
+    if (logo) g.drawImage(logo, 120, 80, (logo.width / logo.height) * 110, 110);
     g.fillStyle = '#1d2a6b';
     g.font = font(800, 80);
-    g.fillText('평스투어 탑승권 (BOARDING PASS)', W / 2, 170);
+    g.fillText('탑승권 (BOARDING PASS)', W / 2, 170);
     g.fillStyle = '#2a6db5';
     g.font = font(700, 52);
     g.fillText(course, W / 2, 255);
@@ -190,9 +197,18 @@ async function compose(src: string, kind: 'pdf' | 'story', course: string) {
     g.fillText(PASS.note, W / 2, y + h + 110);
     g.fillText(`${PASS.route} · ${PASS.duration} · ${PASS.fare}`, W / 2, y + h + 175);
   } else {
+    if (logo) {
+      const lh = 90;
+      const lw = (logo.width / logo.height) * lh;
+      g.fillStyle = '#ffffff';
+      g.beginPath();
+      g.roundRect((W - lw) / 2 - 30, y - 330, lw + 60, lh + 40, 24);
+      g.fill();
+      g.drawImage(logo, (W - lw) / 2, y - 310, lw, lh);
+    }
     g.fillStyle = '#ffd84d';
     g.font = font(800, 44);
-    g.fillText('평스투어 자동발권기', W / 2, y - 120);
+    g.fillText('자동발권기', W / 2, y - 120);
     g.fillStyle = '#ffffff';
     g.font = font(800, 64);
     g.fillText('스위스 가려다 평창 확정', W / 2, y - 40);
@@ -286,13 +302,18 @@ export function TicketingModal({ t, onClose, onReissue }: { t: TicketData; onClo
       </button>
 
       <div className="mx-auto flex min-h-full max-w-[720px] flex-col items-center px-4 pb-10 pt-12">
-        <p className="text-[13px] font-semibold tracking-[0.3em] text-[#9fb3ff]">평스투어 자동발권기</p>
+        <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.3em] text-[#9fb3ff]">
+          <span className="rounded-md bg-white px-2 py-1">
+            <img src="/logo/logo-horizontal.png" alt="평스투어" className="h-[18px] w-auto" />
+          </span>
+          자동발권기
+        </p>
         <h2 className="mt-1 text-[24px] font-extrabold md:text-[30px]">발권이 완료되었습니다</h2>
 
         {/* 발권기 */}
         <div className="relative z-10 mt-6 w-full max-w-[680px] rounded-xl bg-gradient-to-b from-[#3a4690] to-[#26306b] px-5 pb-4 pt-3 shadow-[0_8px_20px_rgba(0,0,0,.4),inset_0_1px_0_rgba(255,255,255,.25)]">
           <div className="flex items-center justify-between">
-            <span className="text-[13px] font-extrabold tracking-wide text-[#ffd84d]">평스투어 자동발권기</span>
+            <span className="text-[13px] font-extrabold tracking-wide text-[#ffd84d]">자동발권기 1호기</span>
             <span className="flex gap-1.5" aria-hidden>
               <span className={`h-2.5 w-2.5 rounded-full ${out ? 'bg-[#46e05a]' : 'animate-pulse bg-[#ffb020]'}`} />
               <span className="h-2.5 w-2.5 rounded-full bg-white/25" />

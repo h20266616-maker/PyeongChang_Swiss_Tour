@@ -750,8 +750,48 @@ export const GOODS_REVIEWS_DEFAULT: GoodsReview[] = [
   R('캐*어', '24인치', '캐', '#d17b2f', 4, '2026.08.18', '세트 다 넣으니까 지퍼가 겨우 잠김. 스위스 갔으면 못 닫았을 듯.', 18, { reply: '스위스 안 가셔서 다행입니다.' }),
 ];
 
-/** 사이트 만들 때 쓴 도구 (푸터 맨 아래) */
-export const MADE_WITH = ['Figma', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Kakao Maps API', 'YouTube', 'Google Fonts', 'Lucide Icons', 'Wikimedia Commons', 'GitHub', 'Vercel', 'Claude Code', 'Antigravity'];
+/** 사이트 만들 때 쓴 도구 (푸터 맨 아래 "이 사이트는 이렇게 만들었어요") */
+export const MADE_WITH: { group: string; tools: { name: string; use: string }[] }[] = [
+  {
+    group: '기획 · 디자인',
+    tools: [
+      { name: 'Figma', use: '화면 디자인 시안 (홈쇼핑, 투어 코스, 발권 애니메이션 등)' },
+    ],
+  },
+  {
+    group: 'AI 코딩',
+    tools: [
+      { name: 'Claude Code', use: '디자인을 코드로 옮기고 기능 구현·수정 (Anthropic)' },
+      { name: 'Antigravity', use: 'AI 코딩 에이전트로 사이트 작업 (Google)' },
+    ],
+  },
+  {
+    group: '개발',
+    tools: [
+      { name: 'React · TypeScript', use: '사이트 화면과 기능' },
+      { name: 'Vite', use: '개발 서버 · 빌드' },
+      { name: 'Tailwind CSS', use: '스타일 (색·레이아웃)' },
+      { name: 'Motion', use: '발권기·말풍선 애니메이션' },
+    ],
+  },
+  {
+    group: '외부 서비스 · API',
+    tools: [
+      { name: 'Kakao Maps API', use: 'Map of PyeongSwiss 실제 지도와 코스 핀' },
+      { name: 'YouTube', use: '홈쇼핑 패러디 영상' },
+      { name: '네이버 기차 예매 · 티머니', use: '교통 정보 예매 연결, 시간표·요금 조회' },
+      { name: 'Google Fonts · Lucide', use: '글꼴 · 아이콘' },
+      { name: 'Wikimedia Commons', use: '평창 풍경 사진 (CC 라이선스)' },
+    ],
+  },
+  {
+    group: '배포',
+    tools: [
+      { name: 'GitHub', use: '코드 저장 · 팀 협업' },
+      { name: 'Vercel', use: '웹사이트 배포 (GitHub에 올리면 자동 반영)' },
+    ],
+  },
+];
 
 export const POLAROID_QUOTE = { a: '1박', b: '하는데', c: '비행기', d: '0번' };
 

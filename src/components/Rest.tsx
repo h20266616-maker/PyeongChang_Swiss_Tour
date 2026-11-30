@@ -312,15 +312,22 @@ export function Footer() {
           ))}
         </ul>
       </details>
-      <div className="mx-auto mt-6 max-w-3xl border-t border-line pt-4">
-        <p className="text-[11px] font-bold tracking-[0.2em] text-gray-500">MADE WITH</p>
-        <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
-          {MADE_WITH.map((t) => (
-            <li key={t} className="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] text-gray-600">
-              {t}
-            </li>
+      <div className="mx-auto mt-6 max-w-4xl border-t border-line pt-5 text-left">
+        <p className="text-center text-[11px] font-bold tracking-[0.2em] text-gray-500">MADE WITH · 이 사이트는 이렇게 만들었어요</p>
+        <div className="mt-4 grid gap-x-8 gap-y-4 sm:grid-cols-2 lg:grid-cols-3">
+          {MADE_WITH.map((g) => (
+            <div key={g.group}>
+              <p className="mb-1.5 text-[12px] font-bold text-navy">{g.group}</p>
+              <ul className="space-y-1">
+                {g.tools.map((t) => (
+                  <li key={t.name} className="text-[12px] leading-snug text-gray-600">
+                    <b className="font-semibold text-gray-800">{t.name}</b> — {t.use}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </div>
     </footer>
   );

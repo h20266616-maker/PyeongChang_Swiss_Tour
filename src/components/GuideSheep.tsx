@@ -24,10 +24,9 @@ export function GuideSheep({ say, className = '', bubbleSide = 'left', bubbleCla
       >
         <line x1="8" y1="8" x2="8" y2="148" stroke="#6b4a2b" strokeWidth="3.5" strokeLinecap="round" />
         <circle cx="8" cy="7" r="4" fill="#f2b705" />
-        <path d="M10 12 L58 24 L10 38 Z" fill="#ff7a00" stroke="#c45500" strokeWidth="1.5" strokeLinejoin="round" />
-        <text x="14" y="29" fontSize="8.5" fontWeight="800" fill="#fff" fontFamily="Pretendard, sans-serif">
-          평스투어
-        </text>
+        {/* 공식 로고 아이콘 깃발 (public/logo/logo-icon.png) */}
+        <path d="M10 11 H56 L50 25.5 L56 40 H10 Z" fill="#fff" stroke="#0f8f84" strokeWidth="2" strokeLinejoin="round" />
+        <image href="/logo/logo-icon.png" x="15" y="14" width="29" height="23" preserveAspectRatio="xMidYMid meet" />
       </motion.svg>
 
       <motion.img
