@@ -279,7 +279,16 @@ export function KakaoTourMap({ fallback }: { fallback: ReactNode }) {
     // 핀 쪽으로 확대 (부드럽게) 후 가운데로
     const map = mapRef.current;
     if (map.getLevel() > 5) map.setLevel(5, { anchor: pos, animate: { duration: 300 } });
-    const t = setTimeout(() => map.panTo(pos), 320);
+    // 정보창이 핀 위로 뜨므로 핀을 화면 가운데보다 아래에 두기 (위쪽 버튼에 안 가리게)
+    const t = setTimeout(() => {
+      try {
+        const proj = map.getProjection();
+        const pt = proj.pointFromCoords(pos);
+        map.panTo(proj.coordsFromPoint(new kakao.maps.Point(pt.x, pt.y - 70)));
+      } catch {
+        map.panTo(pos);
+      }
+    }, 320);
     const el = document.createElement('div');
     el.innerHTML = `<div style="transform:translate(-50%,calc(-100% - 52px));background:#fff;border:1px solid #e3e3e3;box-shadow:0 3px 8px rgba(0,0,0,.18);padding:10px 14px;font-family:Pretendard,sans-serif;min-width:200px">
       <p style="font-size:11px;color:${route.color};font-weight:700;margin:0">${esc(s.when)}</p>

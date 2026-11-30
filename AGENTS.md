@@ -46,8 +46,7 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 - 푸터의 "실존하지 않는 여행사 / 과제" 고지는 지우지 말 것
 
 ## 남은 작업 (TODO)
-- [x] 곤드레곤 캐릭터 삭제 (마스코트는 대괄양 하나)
-- [ ] 성민 캐릭터(대괄양) 이미지 → `public/characters/` + `config.ts`
+- [x] 곤드레곤 캐릭터 삭제 (마스코트는 하나)
 - [x] 마스코트 표기 확정: **평치양** (2026-11-23 성민 피드백) → `config.ts`의 `MASCOT_NAME`. 캐릭터 이미지 `public/characters/`
 - [x] 아리 홈쇼핑 영상 유튜브 ID → `config.ts`의 `HOMESHOPPING_VIDEO_ID` (유튜브 공개 범위가 '일부 공개' 이상이어야 재생됨, 비공개면 안 나옴)
 - [x] 피그마 반영 (홈쇼핑 영상, 투어 코스, 코스 상세, 코스 선택, 발권 애니메이션) — 피그마 https://www.figma.com/design/F172HJ7ss055cTetZwdlPh
@@ -60,10 +59,12 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 - [x] 팀명 쿠팡산 스위스 (구 테무산), 굿즈 가격은 원화로만 표시
 - [x] 인스타 @pyeongs_tour (`config.ts` INSTAGRAM_ID, 2026-11 계정 변경. 예전 @donggyeol_pyeongchang은 없는 계정)
 - [ ] 사용성 평가 구글폼 → `config.ts`의 `EVAL_FORM_URL` (넣으면 우측 하단 "평가하기" 버튼 생김, 비면 숨김)
-- [ ] 여름 사진으로 교체 (지금 겨울 사진 많음: samyangranch, skijump, alpensia)
-- [x] 굿즈: 성민 시안 9종 반영 (public/goods/). 가격은 임시값 → `content.ts`의 `GOODS` price
-- [x] 대괄양 캐릭터 = 인형 시안 사진 (`config.ts` CHARACTER_IMAGES)
-- [ ] 겨울 사진(풍차 언덕, 올림픽 레거시) → 여름 사진으로 교체
+- [ ] 여름 사진으로 교체 (지금 겨울 사진: samyangranch 풍차 언덕, skijump·alpensia 올림픽 레거시)
+- [ ] 은빈 전시 사이트 → `config.ts`의 `EXHIBIT_SITE_URL`
+- [ ] 굿즈 실제 가격 확정 → `content.ts`의 `GOODS` price
+- [ ] 인스타 @pyeongs_tour 공개 계정으로 전환 (비공개면 사이트에서 들어가도 게시물 안 보임)
+- [x] 굿즈: 성민 시안 9종 반영 (public/goods/)
+- [x] 평치양 캐릭터 = 인형 시안 사진 (`config.ts` CHARACTER_IMAGES)
 - [ ] 곤드레밥 실제 사진 (지금은 말린 곤드레 나물)
 - [ ] 발표 전 교통 시간표 재확인
 - [x] Vercel 배포 → https://pyeong-chang-swiss-tour.vercel.app (main에 push하면 자동 재배포)
