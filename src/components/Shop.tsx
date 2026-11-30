@@ -1,6 +1,8 @@
 import { useMemo, useState, type MouseEvent } from 'react';
-import { ChevronRight, Cookie, Gift, Package, PawPrint, Plus, Rocket, Search, Shirt } from 'lucide-react';
-import { GOODS, GOODS_CATEGORIES, SHOP, SHOP_PARODY as P, courseById, type Goods, type GoodsBadge, type GoodsCategory } from '../content';
+import { ChevronRight, Cookie, Gift, Package, PawPrint, Plus, Rocket, Search, Shirt, ThumbsUp } from 'lucide-react';
+import { GOODS, GOODS_CATEGORIES, GOODS_REVIEWS, GOODS_REVIEWS_DEFAULT, SHOP, SHOP_PARODY as P, courseById, type Goods, type GoodsBadge, type GoodsCategory, type GoodsReview } from '../content';
+import { MASCOT_NAME } from '../config';
+import { SHEEP_ANGRY_CUT } from './GuideSheep';
 
 export const goodsImg = (name: string) => `${import.meta.env.BASE_URL}goods/${name}.jpg`;
 import { Stepper, unitPrice, useCart, won } from '../cart';
@@ -56,8 +58,25 @@ function Wool({ n, big }: { n: number; big?: boolean }) {
 /** 스위스에서 사면 이 정도라는 설정 가격 (할인율 계산용) */
 const swissPrice = (p: number) => Math.ceil((p * 2.4) / 1000) * 1000 - 100;
 const pct = (p: number) => Math.round((1 - p / swissPrice(p)) * 100);
-const stars = (g: Goods) => (g.popularity >= 90 ? 5 : g.popularity >= 75 ? 4.5 : 4);
-const reviewCount = (g: Goods) => (g.popularity * 13 + g.id.length * 7).toLocaleString('ko-KR');
+const reviewsOf = (g: Goods) => GOODS_REVIEWS[g.id] ?? GOODS_REVIEWS_DEFAULT;
+/** 상품평 평균 (0.5 단위) */
+const stars = (g: Goods) => {
+  const r = reviewsOf(g);
+  return Math.round((r.reduce((a, x) => a + x.stars, 0) / r.length) * 2) / 2;
+};
+const reviewCount = (g: Goods) => reviewsOf(g).length;
+
+/** 별 5개 (채운 별 노랑 · 빈 별 회색, 반 별은 절반만 칠함) */
+function StarRow({ value, size = 12 }: { value: number; size?: number }) {
+  return (
+    <span className="relative inline-block leading-none tracking-[-1px]" style={{ fontSize: size }} aria-hidden>
+      <span className="text-[#d9d9d9]">★★★★★</span>
+      <span className="absolute inset-y-0 left-0 overflow-hidden whitespace-nowrap text-[#f5a623]" style={{ width: `${(value / 5) * 100}%` }}>
+        ★★★★★
+      </span>
+    </span>
+  );
+}
 
 export function Yangket({ big }: { big?: boolean }) {
   return (
@@ -70,12 +89,8 @@ export function Yangket({ big }: { big?: boolean }) {
 function Stars({ g }: { g: Goods }) {
   const s = stars(g);
   return (
-    <span className="flex items-center gap-1 text-[11px] text-gray-500" aria-label={`별점 ${s}점, 리뷰 ${reviewCount(g)}개`}>
-      <span className="tracking-[-1px] text-[#f5a623]" aria-hidden>
-        {'★'.repeat(Math.floor(s))}
-        {s % 1 ? '☆' : ''}
-      </span>
-      ({reviewCount(g)})
+    <span className="flex items-center gap-1 text-[11px] text-gray-500" aria-label={`별점 ${s}점, 상품평 ${reviewCount(g)}개`}>
+      <StarRow value={s} />({reviewCount(g)})
     </span>
   );
 }
@@ -309,13 +324,114 @@ function Crumbs({ here, mid }: { here: string; mid?: boolean }) {
   );
 }
 
+/* ───────── 상품평 (쿠팡 구매 리뷰 패러디 · 리뷰어는 전부 사람 아님) ───────── */
+function ReviewItem({ r }: { r: GoodsReview }) {
+  const [liked, setLiked] = useState(false);
+  return (
+    <li className="border-b border-line py-5">
+      <div className="flex items-center gap-3">
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[15px] font-bold text-white" style={{ background: r.color }} aria-hidden>
+          {r.initial}
+        </span>
+        <div className="min-w-0">
+          <p className="flex flex-wrap items-center gap-x-2 text-[14px] font-bold">
+            {r.who}
+            <span className="text-[12px] font-normal text-gray-500">{r.from}</span>
+            <span className="rounded-sm bg-panel px-1.5 py-0.5 text-[10px] font-semibold text-gray-500">가상 후기 · 사람 아님</span>
+          </p>
+          <p className="mt-0.5 flex items-center gap-2 text-[12px] text-gray-500">
+            <StarRow value={r.stars} size={13} /> {r.date}
+          </p>
+        </div>
+      </div>
+      {r.option && <p className="mt-2 text-[12px] text-gray-500">선택 옵션: {r.option}</p>}
+      <p className="mt-2 text-[14px] leading-relaxed text-gray-800">{r.text}</p>
+      {r.reply && (
+        <div className="mt-3 flex gap-2.5 rounded bg-[#fff4f0] px-3 py-2.5">
+          <span className="flex h-9 w-9 shrink-0 items-start justify-center overflow-hidden rounded-full border border-[#f3c9bb] bg-white">
+            <img src={SHEEP_ANGRY_CUT} alt="" className="mt-[6%] w-[92%]" />
+          </span>
+          <p className="text-[13px] leading-relaxed">
+            <b className="text-[#c0392b]">판매자 {MASCOT_NAME} 답변</b>
+            <br />
+            {r.reply}
+          </p>
+        </div>
+      )}
+      <button
+        onClick={() => setLiked((v) => !v)}
+        aria-pressed={liked}
+        className={`mt-3 inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[12px] font-semibold ${liked ? 'border-[#0a6fd6] bg-[#eaf3fd] text-[#0a6fd6]' : 'border-line text-gray-600 hover:bg-panel'}`}
+      >
+        <ThumbsUp size={13} /> 도움이 돼요 {r.helpful + (liked ? 1 : 0)}
+      </button>
+    </li>
+  );
+}
+
+function ReviewsPanel({ g }: { g: Goods }) {
+  const list = reviewsOf(g);
+  const [sort, setSort] = useState<'best' | 'new' | 'low'>('best');
+  const sorted = useMemo(
+    () => [...list].sort((a, b) => (sort === 'best' ? b.helpful - a.helpful : sort === 'new' ? b.date.localeCompare(a.date) : a.stars - b.stars)),
+    [list, sort],
+  );
+  const avg = list.reduce((a, x) => a + x.stars, 0) / list.length;
+  return (
+    <div className="py-6">
+      <div className="flex flex-col gap-5 border-b border-line pb-6 sm:flex-row sm:items-center">
+        <div className="text-center sm:w-[180px]">
+          <p className="text-[40px] font-bold leading-none">{avg.toFixed(1)}</p>
+          <StarRow value={Math.round(avg * 2) / 2} size={20} />
+          <p className="mt-1 text-[12px] text-gray-500">상품평 {list.length}개</p>
+        </div>
+        <ul className="flex-1 space-y-1.5 text-[12px]">
+          {[5, 4, 3, 2, 1].map((n) => {
+            const c = list.filter((r) => r.stars === n).length;
+            return (
+              <li key={n} className="flex items-center gap-2">
+                <span className="w-8 text-gray-600">{n}점</span>
+                <span className="h-2 flex-1 overflow-hidden rounded-full bg-[#eee]">
+                  <span className="block h-full rounded-full bg-[#f5a623]" style={{ width: `${(c / list.length) * 100}%` }} />
+                </span>
+                <span className="w-6 text-right text-gray-500">{c}</span>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+      <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
+        <p className="text-[12px] text-gray-500">※ 평스 면세점은 사람이 아닌 고객님들의 후기만 받습니다. (가상 후기)</p>
+        <div className="flex gap-1 text-[12px] font-semibold">
+          {(
+            [
+              ['best', '베스트순'],
+              ['new', '최신순'],
+              ['low', '별점 낮은순'],
+            ] as const
+          ).map(([k, label]) => (
+            <button key={k} onClick={() => setSort(k)} className={`rounded-full px-2.5 py-1 ${sort === k ? 'bg-navy text-white' : 'text-gray-600 hover:bg-panel'}`}>
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+      <ul>
+        {sorted.map((r) => (
+          <ReviewItem key={r.who + r.date} r={r} />
+        ))}
+      </ul>
+    </div>
+  );
+}
+
 /* ───────── 굿즈 상세 /duty-free/:id (피그마 node 25:359) ───────── */
 export function GoodsDetail({ g }: { g: Goods }) {
   const { add, checkout, setOpen } = useCart();
   const [view, setView] = useState(0);
   const [option, setOption] = useState(g.options?.values[0].label);
   const [qty, setQty] = useState(1);
-  const [tab, setTab] = useState<'desc' | 'ship'>('desc');
+  const [tab, setTab] = useState<'desc' | 'review' | 'ship'>('desc');
   const unit = unitPrice(g, option);
 
   const related = useMemo(() => {
@@ -367,9 +483,15 @@ export function GoodsDetail({ g }: { g: Goods }) {
           <p className="text-[13px] font-semibold text-brand">{g.category === '세트' && g.course ? `${courseById(g.course).short} 탑승객 전용 세트` : g.category}</p>
           <h1 className="mt-1 text-[22px] font-bold leading-snug md:text-[26px]">{g.name}</h1>
           <p className="mt-1 text-[14px] text-gray-600">{g.summary}</p>
-          <div className="mt-1">
-            <Stars g={g} />
-          </div>
+          <button
+            onClick={() => {
+              setTab('review');
+              document.getElementById('goods-tabs')?.scrollIntoView({ behavior: 'smooth' });
+            }}
+            className="mt-1 flex items-center gap-1.5 hover:underline"
+          >
+            <Stars g={g} /> <span className="text-[12px] text-[#0a6fd6]">상품평 보기</span>
+          </button>
           <div className="mt-4 border-y border-line py-4">
             <SwissPrice n={g.price} big />
             <Wool n={g.price} big />
@@ -441,11 +563,12 @@ export function GoodsDetail({ g }: { g: Goods }) {
       </div>
 
       {/* 설명 / 배송·교환 탭 */}
-      <div className="mx-auto mt-12 max-w-[1100px]">
+      <div id="goods-tabs" className="mx-auto mt-12 max-w-[1100px] scroll-mt-20">
         <div role="tablist" className="flex border-b border-line">
           {(
             [
               ['desc', '상품 설명'],
+              ['review', `상품평 (${reviewCount(g)})`],
               ['ship', '배송 / 교환'],
             ] as const
           ).map(([k, label]) => (
@@ -460,13 +583,17 @@ export function GoodsDetail({ g }: { g: Goods }) {
             </button>
           ))}
         </div>
-        <ul className="space-y-2 py-6 text-[14px] leading-relaxed">
-          {(tab === 'desc' ? g.description : SHOP.shipping).map((t) => (
-            <li key={t} className="flex gap-2">
-              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /> {t}
-            </li>
-          ))}
-        </ul>
+        {tab === 'review' ? (
+          <ReviewsPanel g={g} />
+        ) : (
+          <ul className="space-y-2 py-6 text-[14px] leading-relaxed">
+            {(tab === 'desc' ? g.description : SHOP.shipping).map((t) => (
+              <li key={t} className="flex gap-2">
+                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-brand" /> {t}
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {/* 함께 사면 좋은 굿즈 */}

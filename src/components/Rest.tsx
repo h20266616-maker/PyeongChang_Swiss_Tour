@@ -199,7 +199,7 @@ export function Reviews() {
               </div>
               <div className="mt-4 flex items-center gap-3">
                 {r.avatar ? (
-                  <img src={r.avatar} alt="" className="h-10 w-10 rounded-full border border-line bg-white object-cover" />
+                  <img src={r.avatar} alt="" className="h-12 w-12 rounded-full border-2 border-[#f3c9bb] bg-[#fff4f0] object-cover object-top" />
                 ) : (
                   <span className="flex h-10 w-10 items-center justify-center rounded-full font-semibold text-white" style={{ background: r.color ?? '#7c8b99' }}>
                     {r.initial}

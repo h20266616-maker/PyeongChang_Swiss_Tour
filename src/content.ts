@@ -333,6 +333,8 @@ export const REVIEWS: { avg: string; count: string; source: string; items: Revie
   source: '사람 후기는 평창 거주 경험자 실제 인터뷰 발췌. "가상 후기"는 사람이 아닌 분들이 쓴 설정입니다',
   items: [
     { text: '스위스 갔었는데, 진짜 평창이랑 똑같아요', who: '평창 거주 경험 20대', initial: '평', stars: 5, kind: 'interview' },
+    // 화난 평치양 (첫 화면에 보이게 앞쪽에)
+    { text: '평스 투어에 환불이 어딨어? 여름 시원하잖아. 좋다며?', who: MASCOT_NAME, initial: '양', stars: 5, kind: 'mascot', avatar: '/characters/pyeongchiyang-angry-cut.png' },
     { text: '사람들이 자꾸 저보고 알프스 양이래요. 저 대관령 토박이인데요. 건초는 맛있었음', who: '대관령 양떼목장 양 3호', initial: '양', stars: 5, kind: 'fiction', color: '#8a9a5b' },
     { text: '여름에 30도 넘는 경우가 거의 없어요', who: '평창 거주 경험 20대', initial: '평', stars: 5, kind: 'interview' },
     { text: '주인이 평창 다녀온 뒤로 저를 안 틀어요. 여름 내내 창고에 있음. 별 하나 드립니다', who: '선풍기 (서울 거주)', initial: '풍', stars: 1, kind: 'fiction', color: '#5b8fb9' },
@@ -343,7 +345,6 @@ export const REVIEWS: { avg: string; count: string; source: string; items: Revie
     { text: '치즈 퐁듀 자리에 제가 나왔는데 아무도 항의 안 함. 오히려 한 그릇 더 시킴', who: '곤드레밥', initial: '곤', stars: 5, kind: 'fiction', color: '#6b8e23' },
     { text: '유명해지기 전에 지금 저점 매수하세요', who: '평창 거주 경험 20대', initial: '평', stars: 5, kind: 'interview' },
     { text: '여권 챙겼는데 한 번도 안 꺼냄. 서운해서 별 넷', who: '여권 (미사용)', initial: '여', stars: 4, kind: 'fiction', color: '#1d3b6e' },
-    { text: '평스 투어에 환불이 어딨어? 여름 시원하잖아. 좋다며?', who: MASCOT_NAME, initial: '양', stars: 5, kind: 'mascot', avatar: '/characters/pyeongchiyang-angry.png' },
   ],
 };
 
@@ -705,6 +706,49 @@ export const SHOP_PARODY = {
   ],
   searchPlaceholder: '찾고 싶은 스위스를 검색하세요 (평창만 나옴)',
 };
+
+// ── 면세점 상품평 (쿠팡 구매 리뷰 패러디) ──
+// AGENTS.md 규칙: 지어낸 사람 후기 금지 → 리뷰어는 전부 사람이 아닌 분들 (이름은 쇼핑몰처럼 가운데 가림)
+// reply = 판매자(화난 평치양) 답변
+export type GoodsReview = { who: string; from: string; initial: string; color: string; stars: number; date: string; option?: string; text: string; helpful: number; reply?: string };
+const R = (who: string, from: string, initial: string, color: string, stars: number, date: string, text: string, helpful: number, extra: Partial<GoodsReview> = {}): GoodsReview => ({ who, from, initial, color, stars, date, text, helpful, ...extra });
+
+export const GOODS_REVIEWS: Record<string, GoodsReview[]> = {
+  plush: [
+    R('양*3호', '대관령 양떼목장', '양', '#8a9a5b', 5, '2026.07.21', '제 얼굴이랑 똑같아서 샀습니다. 근데 왜 이름이 제가 아니라 평치양이죠? 그래도 귀여워서 별 다섯.', 128, { option: '기본' }),
+    R('선*기', '서울 거주', '풍', '#5b8fb9', 2, '2026.08.03', '화남 옵션 샀더니 표정이 저희 주인이랑 똑같아요. 평창 다녀온 뒤로 저를 안 틀 때 그 표정.', 87, { option: '화남', reply: '화남 옵션 정상 출고된 것 맞습니다. 환불은 없습니다. 여름 시원하잖아.' }),
+    R('캐*어', '24인치', '캐', '#d17b2f', 5, '2026.08.11', '저한테 달아줬길래 공항 가는 줄 알고 설렜는데 평창 갔어요. 근데 좋았음. 바퀴가 안 뜨거웠어요.', 54, { option: '기본' }),
+  ],
+  moodlight: [
+    R('여*권', '미사용', '여', '#1d3b6e', 4, '2026.07.30', '켜면 파랗게 빛나서 스위스 호수 같아요. 저는 이번 여행에도 안 쓰였습니다.', 73),
+    R('에*컨 리모컨', '거실 거주', '리', '#7a7a7a', 1, '2026.08.14', '이거 켜놓고 주인이 "시원해 보인다"면서 저를 안 찾아요. 일자리 잃음.', 61, { reply: '평창 바람이 원래 그렇습니다. 리모컨님도 한번 오세요.' }),
+  ],
+  'tshirt-changjota': [
+    R('스*스 소', '취리히 근교', '소', '#b5835a', 3, '2026.07.18', '"창좋다"를 세로로 읽어도 평창이라 반박을 못 하겠음. 사이즈는 소한테 작아요.', 66, { option: 'XL', reply: 'XL이 최대 사이즈입니다. 소 사이즈는 없습니다.' }),
+    R('빨*줄', '베란다 건조대', '줄', '#c94f7c', 5, '2026.08.06', '이 티 널 때마다 대관령 바람 냄새 남. 제일 빨리 마름.', 40, { option: 'M' }),
+  ],
+  'tshirt-more': [
+    R('스*롤바', '스마트폰', '스', '#4a6fa5', 4, '2026.07.25', '사람들이 티셔츠 보고 자꾸 저를 내려요. 근데 안 펼쳐짐. 티셔츠라서.', 58, { option: 'L' }),
+    R('세*기', '드럼형', '세', '#3d8f8f', 5, '2026.08.09', '40분 돌리다 보니 앞판 글 다 읽었습니다. 결말은 저도 모름. 감동.', 33, { option: 'M' }),
+  ],
+  'haskap-cereal': [
+    R('우*팩', '대관령산 1L', '우', '#2a7fc9', 5, '2026.08.01', '제가 부어지니까 비로소 완성됐어요. 스위스 뮤즐리보다 제 궁합이 낫습니다.', 47),
+    R('숟*락', '스테인리스', '숟', '#8c8c8c', 4, '2026.08.12', '하스카프가 뭔지 모르고 떠먹었는데 맛있음. 아직도 뭔지 모름.', 29),
+  ],
+  sticker: [
+    R('노*북', '뚜껑', '노', '#555555', 5, '2026.07.22', '붙이고 카페 갔더니 다들 스위스 다녀왔냐고 물어봐요. 아니라고 하기 귀찮아서 끄덕임.', 91),
+    R('냉*고', '양문형', '냉', '#6aa5c9', 4, '2026.08.02', '자석이 아니라 아쉽지만 제 몸에 착 붙어요. "시원해!" 스티커는 저한테 좀 뻔한 말.', 35),
+  ],
+  wakppu: [
+    R('얼*틀', '냉동실 거주', '얼', '#9ccfe8', 2, '2026.08.05', '동결 건조라더니 저보다 시원해 보임. 질투 나서 별 둘.', 44, { reply: '얼음틀님은 얼리는 거고 저희는 건조하는 겁니다. 경쟁 상대 아닙니다.' }),
+    R('택*상자', '우체국 5호', '택', '#b08a5a', 5, '2026.08.16', '12개입이라 꽉 찼어요. 안에서 달그락 소리 나서 행복.', 22),
+  ],
+};
+/** 세트 등 따로 없는 상품 */
+export const GOODS_REVIEWS_DEFAULT: GoodsReview[] = [
+  R('택*상자', '우체국 5호', '택', '#b08a5a', 5, '2026.08.10', '세트라서 제가 두 배로 무거웠습니다. 뿌듯했어요.', 31),
+  R('캐*어', '24인치', '캐', '#d17b2f', 4, '2026.08.18', '세트 다 넣으니까 지퍼가 겨우 잠김. 스위스 갔으면 못 닫았을 듯.', 18, { reply: '스위스 안 가셔서 다행입니다.' }),
+];
 
 /** 사이트 만들 때 쓴 도구 (푸터 맨 아래) */
 export const MADE_WITH = ['Figma', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Kakao Maps API', 'YouTube', 'Google Fonts', 'Lucide Icons', 'Wikimedia Commons', 'GitHub', 'Vercel', 'Claude Code', 'Antigravity'];
