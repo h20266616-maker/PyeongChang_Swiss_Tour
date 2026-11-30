@@ -2,7 +2,7 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState, t
 import { AnimatePresence, motion } from 'motion/react';
 import { Minus, Plus, ShoppingCart, Trash2, X } from 'lucide-react';
 import { goodsById, SHOP, type Goods } from './content';
-import { GoodsImage } from './components/Shop';
+import { GoodsImage } from './components/GoodsImage';
 
 /* ───────── 장바구니 상태 (React context + localStorage) ───────── */
 // ⚠ 실제 결제는 절대 일어나지 않음.

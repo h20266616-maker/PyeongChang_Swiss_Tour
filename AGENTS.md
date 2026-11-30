@@ -31,11 +31,12 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 | `src/components/Ticketing.tsx` | 티켓 컴포넌트(21:217) + 발권기 애니메이션 화면(21:313), PDF 저장·인스타 스토리 이미지 |
 | `src/components/Shop.tsx` | 굿즈샵 목록 `/duty-free`(6:197), 굿즈 상세 `/duty-free/:id`(25:359), 굿즈 카드(2:39). 상품 데이터는 `content.ts`의 `GOODS` (임시값) |
 | `src/cart.tsx` | 장바구니 context + localStorage, 헤더 장바구니 버튼, 오른쪽 드로어, 결제 완료(?) 영수증(25:520). **실제 결제 없음** |
-| `src/components/SpotPage.tsx` | 투어 개별 페이지 `/spot/:id` (키키의 Start Tour 페이지). 데이터는 `content.ts`의 `TOURS` (코스 장소 기준 7개, 가이드 = 마스코트 평치양. 팀원 이름은 넣지 않음) |
+| `src/components/SpotPage.tsx` | 투어 개별 페이지 `/spot/:id` (키키의 Start Tour 페이지). 데이터는 `content.ts`의 `TOURS` (코스 장소 기준 12개, 가이드 = 마스코트 평치양. 팀원 이름은 넣지 않음. 그 장소 사진이 없으면 근처 풍경 + `photoNote`로 "참고용" 표시) |
 | `src/components/KakaoMap.tsx` | Map of PyeongSwiss 카카오맵 실제 지도 (코스별 핀·동선). 장소 목록은 `content.ts`의 `MAP_ROUTES` (`query` 비어 있으면 "장소 확정 전") |
 | `src/components/CoursePage.tsx` | 코스 상세 페이지 (입문 20:166 / 정복 20:422) |
 | `src/components/Tours.tsx` | 투어 코스 카드 섹션(19:197), Duty Free 배너, Tour Guides 슬라이드. 구버전 Schedule 캐러셀은 코드만 남기고 숨김 |
 | `src/components/Rest.tsx` | Map, Partners, Travel Info(실제 교통+비교), Reviews, Polaroids, Footer |
+| `src/components/GuideSheep.tsx` | 투어하는 평치양 (배경 없는 캐릭터 + 깃발 + 말풍선) |
 | `src/components/Common.tsx` | SectionTitle, Logo, Pin, WeatherIcon, TrustBadges |
 | `public/photos/` | 평창 실제 사진 (Wikimedia Commons, CC). 출처는 `src/credits.json` → 푸터에 자동 표기 |
 
@@ -67,5 +68,7 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 - [x] 굿즈: 성민 시안 9종 반영 (public/goods/)
 - [x] 평치양 캐릭터 = 인형 시안 사진 (`config.ts` CHARACTER_IMAGES)
 - [ ] 곤드레밥 실제 사진 (지금은 말린 곤드레 나물)
+- [ ] 실제 사진으로 교체 (참고용 풍경 사진 쓰는 투어: 선자령·치즈체험·배추농원·육백마지기, 썰매는 겨울 사진) → 같은 파일명으로 덮어쓰고 photoNote 지우기
+- [x] 첫 화면 가볍게: 코스 상세·투어·면세점·발권 화면·카카오맵은 들어갈 때 불러옴 (App.tsx lazy)
 - [ ] 발표 전 교통 시간표 재확인
 - [x] Vercel 배포 → https://pyeong-chang-swiss-tour.vercel.app (main에 push하면 자동 재배포)

@@ -3,7 +3,11 @@ import { AnimatePresence } from 'motion/react';
 import { BOOKING, COURSES, SUMMER, courseById, type CourseId } from '../content';
 import { TrustBadges, photo } from './Common';
 import { LOGO_IMAGE } from '../config';
-import { TicketingModal, makeBookingNo, type TicketData } from './Ticketing';
+import { lazy, Suspense } from 'react';
+import { makeBookingNo, type TicketData } from '../ticket';
+
+// 발권 화면은 "티켓 구매"를 눌렀을 때 불러옴 (첫 화면 가볍게)
+const TicketingModal = lazy(() => import('./Ticketing').then((m) => ({ default: m.TicketingModal })));
 
 const today = SUMMER.def; // 여름 출발 상품이라 기본값은 다가오는 7월 중순
 
@@ -205,7 +209,9 @@ export default function Hero({ course, onCourse }: { course: CourseId; onCourse:
         </p>
       </div>
 
-      <AnimatePresence>{ticket && <TicketingModal t={ticket} onClose={() => setTicket(null)} onReissue={reissue} />}</AnimatePresence>
+      <Suspense fallback={null}>
+        <AnimatePresence>{ticket && <TicketingModal t={ticket} onClose={() => setTicket(null)} onReissue={reissue} />}</AnimatePresence>
+      </Suspense>
     </section>
   );
 }

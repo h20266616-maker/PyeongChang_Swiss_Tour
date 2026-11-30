@@ -1,18 +1,21 @@
-import { useState, type MouseEvent } from 'react';
+import { lazy, Suspense, useState, type MouseEvent } from 'react';
 import { ClipboardCheck, Menu, ShoppingBag, X } from 'lucide-react';
 import { EVAL_FORM_URL } from './config';
 import { COURSES, NAV, TOURS, goodsById, type CourseId } from './content';
 import { navigate, usePath } from './router';
 import { CartButton, CartProvider } from './cart';
-import { GoodsDetail, ShopPage } from './components/Shop';
 import { Logo } from './components/Common';
 import HomeShopping from './components/HomeShopping';
 import Hero from './components/Hero';
-import CoursePage from './components/CoursePage';
-import SpotPage from './components/SpotPage';
-import NotFound from './components/NotFound';
 import { Courses, Guides } from './components/Tours';
 import { Footer, Partners, Polaroids, Reviews, TourMap, TravelInfo } from './components/Rest';
+
+// 첫 화면(홈)에 없는 페이지는 들어갈 때 불러옴 → 휴대폰 첫 로딩 가볍게
+const CoursePage = lazy(() => import('./components/CoursePage'));
+const SpotPage = lazy(() => import('./components/SpotPage'));
+const NotFound = lazy(() => import('./components/NotFound'));
+const ShopPage = lazy(() => import('./components/Shop').then((m) => ({ default: m.ShopPage })));
+const GoodsDetail = lazy(() => import('./components/Shop').then((m) => ({ default: m.GoodsDetail })));
 
 export default function App() {
   const [open, setOpen] = useState(false);
@@ -87,6 +90,7 @@ export default function App() {
       </header>
 
       <main>
+        <Suspense fallback={<div className="min-h-[70vh]" />}>
         {detail ? (
           <CoursePage key={detail.id} course={detail} onBook={book} />
         ) : isShop ? (
@@ -110,6 +114,7 @@ export default function App() {
             <Polaroids />
           </>
         )}
+        </Suspense>
       </main>
       <Footer />
 

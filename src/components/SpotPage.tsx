@@ -21,7 +21,8 @@ export default function SpotPage({ t, onBook }: { t: Tour; onBook: (id: CourseId
     <div className="pb-20">
       {/* 큰 사진 + 제목 (Tour Guides 액자와 같은 톤) */}
       <div className="relative h-[360px] overflow-hidden md:h-[460px]">
-        <img src={photo(t.photo)} alt={t.real} className="absolute inset-0 h-full w-full object-cover" />
+        <img src={photo(t.photo)} alt={t.photoNote ?? t.real} className="absolute inset-0 h-full w-full object-cover" />
+        {t.photoNote && <p className="absolute bottom-2 left-3 z-10 rounded bg-black/45 px-2 py-0.5 text-[11px] text-white">{t.photoNote}</p>}
         <div className="absolute inset-0 bg-gradient-to-r from-white/90 via-white/40 to-transparent" />
         <div className="relative mx-auto flex h-full max-w-[1100px] flex-col justify-center px-4">
           <nav aria-label="현재 위치" className="mb-4 flex items-center gap-1 text-[12px] text-gray-600">

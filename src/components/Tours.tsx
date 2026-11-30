@@ -279,7 +279,7 @@ export function Guides() {
               <img src="/logo/logo-horizontal.png" alt="평스투어" className="h-[14px] w-auto" />
             </span>
             {TOURS.map((_, k) => (
-              <span key={k} className={`h-2.5 w-2.5 rounded-full border border-white ${k === i ? 'bg-white' : ''}`} />
+              <span key={k} className={`hidden h-2.5 w-2.5 rounded-full border border-white sm:block ${k === i ? 'bg-white' : ''}`} />
             ))}
             <span className="text-[13px] font-semibold">
               {i + 1}/{TOURS.length}

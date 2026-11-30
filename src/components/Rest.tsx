@@ -5,7 +5,8 @@ import { EXHIBIT_SITE_URL, INSTAGRAM_ID, INSTAGRAM_URL } from '../config';
 import { COURSES, FOOTER, INFO, MADE_WITH, NAV, PARTNERS, PARTNERS_NOTE, POLAROID_QUOTE, REVIEWS, TOURS, type Tour } from '../content';
 import { navigate } from '../router';
 import { Pin, SectionTitle, photo } from './Common';
-import { KakaoTourMap } from './KakaoMap';
+import { lazy, Suspense } from 'react';
+const KakaoTourMap = lazy(() => import('./KakaoMap').then((m) => ({ default: m.KakaoTourMap })));
 import { PartnerLogo } from './PartnerLogos';
 
 const go = (to: string) => (e: MouseEvent) => {
@@ -18,7 +19,9 @@ export function TourMap() {
   return (
     <section id="map" className="scroll-mt-[90px] px-4 py-20">
       <SectionTitle blue="평스위스" black="지도" blueFirst sub="평스위스 한눈에 보기 (이번엔 축척 지킴)" />
-      <KakaoTourMap fallback={<IllustratedMap onPin={(t) => navigate(`/spot/${t.id}`)} />} />
+      <Suspense fallback={<div className="min-h-[380px] border border-line bg-panel lg:min-h-[560px]" />}>
+        <KakaoTourMap fallback={<IllustratedMap onPin={(t) => navigate(`/spot/${t.id}`)} />} />
+      </Suspense>
     </section>
   );
 }

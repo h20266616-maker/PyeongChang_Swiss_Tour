@@ -2,21 +2,8 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BusFront, Download, RotateCcw, X } from 'lucide-react';
 import { PASS } from '../content';
-
-export type TicketData = {
-  name: string;
-  from: string;
-  course: string; // 예: 입문 코스 (1박2일)
-  date: string;
-  grade: string;
-  bookingNo: string;
-};
-
-export const makeBookingNo = () => {
-  const L = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
-  const n = String(Math.floor(Math.random() * 1_000_000)).padStart(6, '0');
-  return `PS-${n}-${L[Math.floor(Math.random() * L.length)]}${L[Math.floor(Math.random() * L.length)]}`;
-};
+import type { TicketData } from '../ticket';
+export { makeBookingNo, type TicketData } from '../ticket';
 
 const Instagram = ({ size = 17 }: { size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>

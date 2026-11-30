@@ -5,7 +5,7 @@ import { MAP_ROUTES, TOURS, type MapRoute, type MapSpot } from '../content';
 import { navigate } from '../router';
 
 /** 지도 장소 → 투어 페이지(/spot/:id) 연결 (키키의 Tour Now) */
-const TOUR_OF: Record<string, string> = { pension: 'stars' };
+const TOUR_OF: Record<string, string> = { pension: 'stars', olympic: 'skijump' };
 const tourFor = (spotId: string) => TOURS.find((t) => t.id === (TOUR_OF[spotId] ?? spotId));
 import { Pin } from './Common';
 
