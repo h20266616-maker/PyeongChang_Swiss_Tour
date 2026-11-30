@@ -72,7 +72,8 @@ export type Tour = {
   program: string[]; // 투어 진행 순서 (COURSES 일정과 맞출 것)
   expect: string; // 고객님이 상상한 스위스
   reality: string; // 실제로 보게 될 평창
-  guideSays: string; // 가이드 한마디 (초안 — 팀원 본인 말투로 수정 가능)
+  guideSays: string; // 가이드(평치양) 한마디
+  bubble: string; // 평치양 말풍선 (짧게, 투어 가이드 사진 위)
 };
 
 // 키키의 "Start Tour" 개별 페이지처럼 /spot/<id> 페이지가 하나씩 생김
@@ -100,6 +101,7 @@ export const TOURS: Tour[] = [
     expect: '알프스 초원에서 요들송 들으며 양 떼와 산책',
     reality: '대관령 초원에서 바람 소리 들으며 양 떼와 산책. 요들송은 가이드가 부릅니다 (거절 가능)',
     guideSays: '여기 양들은 전부 제 친척입니다. 스위스 억양은 못 알아들으니 질문은 한국어로 해주세요.',
+    bubble: '제 친척들 보러 가요!',
   },
   {
     id: 'fondue',
@@ -123,6 +125,7 @@ export const TOURS: Tour[] = [
     expect: '치즈 냄비에 빵을 콕 찍어 먹는 알프스 정식',
     reality: '곤드레 나물밥에 양념장을 슥슥 비벼 먹는 평창 정식. 찍는 대신 비빕니다',
     guideSays: '퐁듀 기대하셨던 분들 죄송합니다. 근데 한 숟갈 드시면 그 사과 취소하겠습니다.',
+    bubble: '퐁듀는 품절이에요',
   },
   {
     id: 'skijump',
@@ -146,6 +149,7 @@ export const TOURS: Tour[] = [
     expect: '스위스 알프스의 고급 스키 리조트',
     reality: '2018 동계올림픽이 실제로 열린 경기장. 이건 스위스도 못 따라 합니다',
     guideSays: '여름엔 점프대 아래가 잔디밭이에요. 사진은 마음껏, 점프는 금지입니다.',
+    bubble: '여기서 올림픽 했어요!',
   },
   {
     id: 'stars',
@@ -169,6 +173,7 @@ export const TOURS: Tour[] = [
     expect: '알프스 산장 창밖으로 쏟아지는 은하수',
     reality: '대관령 펜션 마당에서 보는 별. 도시보다 확실히 많습니다 (날씨 협조 시)',
     guideSays: '구름 끼는 건 제 탓이 아닙니다. 대신 별 안 보이는 날엔 별자리 얘기를 두 배로 해드려요.',
+    bubble: '오늘 밤 별 무료 제공!',
   },
   {
     id: 'samyang',
@@ -192,6 +197,7 @@ export const TOURS: Tour[] = [
     expect: '네덜란드 풍차가 도는 꽃밭 언덕',
     reality: '풍력발전기가 도는 대관령 능선. 돌아가는 건 똑같고, 밀가루 대신 전기를 만듭니다',
     guideSays: '모자 쓰고 오시면 그 모자는 강원도에 기부하시게 됩니다. 꽉 잡으세요.',
+    bubble: '모자 꽉 잡으세요!',
   },
   {
     id: 'sliding',
@@ -215,6 +221,7 @@ export const TOURS: Tour[] = [
     expect: '스위스 생모리츠의 봅슬레이 트랙을 질주',
     reality: '2018 올림픽 썰매 경기장 옆에서 튜브썰매. 속도는 덜하지만 비명 소리는 비슷합니다',
     guideSays: '국가대표 "체험"이라고 했지 국가대표가 된다고는 안 했습니다. 그래도 표정은 국가대표로 부탁드려요.',
+    bubble: '국가대표 체험 출발!',
   },
   {
     id: 'bongpyeong',
@@ -238,6 +245,7 @@ export const TOURS: Tour[] = [
     expect: '알프스 들판을 하얗게 덮은 에델바이스',
     reality: '봉평 들판을 하얗게 덮은 메밀꽃. "소금을 뿌린 듯" 하다는 그 문장, 진짜입니다',
     guideSays: '국어 시간에 배운 그 소설 배경입니다. 걱정 마세요, 시험은 안 봅니다.',
+    bubble: '소금 뿌린 듯한 메밀꽃!',
   },
 ];
 

@@ -3,6 +3,7 @@ import { ChevronLeft, ChevronRight, ExternalLink, MapPin, UserRound } from 'luci
 import { TOURS, courseById, type CourseId, type Tour } from '../content';
 import { navigate } from '../router';
 import { WeatherIcon, photo } from './Common';
+import { GuideSheep, SheepAvatar } from './GuideSheep';
 
 /* ───────── 투어 개별 페이지 /spot/:id — 키키의 "Start Tour" 페이지처럼 ───────── */
 const link = (to: string) => (e: MouseEvent) => {
@@ -38,6 +39,10 @@ export default function SpotPage({ t, onBook }: { t: Tour; onBook: (id: CourseId
           <h1 className="mt-3 text-[44px] font-light leading-none tracking-tight md:text-[64px]">{t.name}</h1>
           <p className="mt-3 text-[13px] font-semibold tracking-[0.45em]">가이드 · {t.guide}</p>
           <p className="mt-4 max-w-[460px] whitespace-pre-line text-[15px] font-medium text-gray-700">{t.blurb}</p>
+        </div>
+        {/* 오늘의 가이드 평치양 (현장에 서 있는 것처럼) */}
+        <div className="absolute bottom-[5%] right-[6%] h-[38%] md:right-[12%] md:h-[58%]">
+          <GuideSheep say={t.bubble} className="h-full" bubbleClassName="hidden md:block" />
         </div>
       </div>
 
@@ -77,9 +82,12 @@ export default function SpotPage({ t, onBook }: { t: Tour; onBook: (id: CourseId
           </ol>
 
           {/* 가이드 한마디 */}
-          <figure className="mt-8 rounded bg-[#eef5fc] px-5 py-4">
-            <blockquote className="text-[15px] font-medium leading-relaxed text-gray-800">“{t.guideSays}”</blockquote>
-            <figcaption className="mt-2 text-[12px] font-bold text-brand">— 담당 가이드 {t.guide}</figcaption>
+          <figure className="mt-8 flex gap-3 rounded bg-[#eef5fc] px-5 py-4">
+            <SheepAvatar size={52} />
+            <div>
+              <blockquote className="text-[15px] font-medium leading-relaxed text-gray-800">“{t.guideSays}”</blockquote>
+              <figcaption className="mt-2 text-[12px] font-bold text-brand">— 담당 가이드 {t.guide}</figcaption>
+            </div>
           </figure>
 
           <h2 className="mt-8 text-[17px] font-bold">알아두세요</h2>

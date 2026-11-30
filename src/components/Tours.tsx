@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import { BedDouble, CalendarRange, ChevronLeft, ChevronRight, Flag, MapPin, Utensils } from 'lucide-react';
 import { CHARACTER_IMAGES } from '../config';
+import { GuideSheep } from './GuideSheep';
 import { COURSES, DUTY_FREE, GUIDES_INTRO, SEASON_EXTRAS, TOURS, type Course, type CourseId, type Tour } from '../content';
 import { navigate } from '../router';
 import { SectionTitle, photo } from './Common';
@@ -282,9 +283,19 @@ export function Guides() {
               {i + 1}/{TOURS.length}
             </span>
           </div>
-          <p className="absolute bottom-3 right-4 hidden font-mono text-[13px] tracking-[0.3em] text-white/80 md:block">
-            {t.real} · 가이드 {t.guide}
-          </p>
+          {/* 평치양이 그 장소에서 진짜 투어하는 것처럼 (사진 바뀌면 걸어 들어옴) */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={t.id}
+              initial={{ opacity: 0, x: 50 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: -30 }}
+              transition={{ duration: 0.35 }}
+              className="absolute bottom-[4%] right-[5%] h-[46%] md:h-[52%]"
+            >
+              <GuideSheep say={t.bubble} className="h-full" bubbleClassName="max-md:right-[-4%]!" />
+            </motion.div>
+          </AnimatePresence>
         </div>
       </div>
 
