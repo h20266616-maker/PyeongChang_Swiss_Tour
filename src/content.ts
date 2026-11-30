@@ -37,11 +37,11 @@ export const PASS = {
   route: '서울 → 평창 · 평스투어 전용 버스',
   duration: '시차 0시간',
   fare: '패키지 포함 (99,000원부터)',
-  gate: '서울 집결지 (추후 안내)',
+  gate: '서울 집결지',
   seat: '아무데나 (농담, 지정석임)',
   realDest: 'PYEONGCHANG',
   realDestKo: '강원특별자치도 평창군',
-  note: '본 탑승권으로는 탑승 불가 (과제임). 직접 가실 분은 Travel Info의 KTX·시외버스 정보를 확인하세요.',
+  note: '본 탑승권은 기념용으로, 실제 탑승은 안 됩니다. 직접 가실 분은 Travel Info의 KTX·시외버스 정보를 확인하세요.',
 };
 
 /** 출발일은 여름 시즌만 (코스 태그: 여름 출발). 지금이 10월 이후면 내년 여름 */
@@ -87,7 +87,7 @@ export const TOURS: Tour[] = [
     real: '대관령 양떼목장',
     where: '대관령면',
     desc: '스위스 양을 보여드린다고 했지만 대관령 양입니다. 솔직히 구분 안 됨. 초원 산책 후 양에게 건초를 직접 줄 수 있어요.',
-    guide: `${MASCOT_NAME} & 성민`,
+    guide: MASCOT_NAME,
     weather: 'Sunny',
     weatherIcon: 'sun',
     photo: 'sheep3',
@@ -133,7 +133,7 @@ export const TOURS: Tour[] = [
     real: '평창올림픽기념관 · 알펜시아 스키점프대',
     where: '대관령면',
     desc: 'VR로 즐기는 여름 동계스포츠. 여름엔 축구장이 되는 스키점프대 앞에서 인증샷을 남겨요.',
-    guide: '화영',
+    guide: MASCOT_NAME,
     weather: 'Clear',
     weatherIcon: 'sun',
     photo: 'skijump',
@@ -156,7 +156,7 @@ export const TOURS: Tour[] = [
     real: '평창 스위스마을 펜션 · 별 보기',
     where: '대관령면',
     desc: '바비큐로 배를 채우고 도시에선 못 보는 대관령 밤하늘을 봅니다. 한여름에도 밤엔 쌀쌀하니 겉옷 필수!',
-    guide: '은빈',
+    guide: MASCOT_NAME,
     weather: 'Starry',
     weatherIcon: 'moon',
     photo: 'sheep2',
@@ -179,7 +179,7 @@ export const TOURS: Tour[] = [
     real: '삼양라운드힐',
     where: '대관령면',
     desc: '네덜란드 풍차 아니냐고요? 풍력발전기입니다. 능선을 따라 돌아가는 발전기와 양몰이 공연을 봐요.',
-    guide: '아리',
+    guide: MASCOT_NAME,
     weather: 'Windy',
     weatherIcon: 'wind',
     photo: 'samyangranch',
@@ -202,7 +202,7 @@ export const TOURS: Tour[] = [
     real: '알펜시아 슬라이딩파크',
     where: '대관령면',
     desc: '올림픽 썰매 경기장 옆에서 봅슬레이 대신 튜브썰매를 탑니다. 기분만은 국가대표.',
-    guide: '도연',
+    guide: MASCOT_NAME,
     weather: 'Breezy',
     weatherIcon: 'cloud',
     photo: 'alpensia',
@@ -225,7 +225,7 @@ export const TOURS: Tour[] = [
     real: '봉평 이효석문화마을',
     where: '봉평면',
     desc: '『메밀꽃 필 무렵』 배경지. 메밀은 스위스 곡물이냐고요? 아닙니다. 막국수·전병까지 먹고 서울로 귀국(?)합니다.',
-    guide: '채빈',
+    guide: MASCOT_NAME,
     weather: 'Blooming',
     weatherIcon: 'cloud',
     photo: 'buckwheat',
@@ -281,8 +281,10 @@ export const INFO = {
         time: '약 1시간 10~20분',
         fare: '18,000원',
         extra: '청량리 출발 하루 약 14회 (05:27 첫차 ~ 21:52 막차, 요일별 상이) · 진부(오대산)역도 정차',
-        href: 'https://www.letskorail.com',
-        cta: '코레일 예매',
+        // 네이버 기차 조회·예매: 청량리역 → 평창역이 선택된 채로 시간표가 바로 뜸 (2026-11-30 확인)
+        href: 'https://pt.map.naver.com/end-train/bridges/schedule-board/web/home?dsId=3300251&asId=3300343&showResult=true',
+        cta: '청량리 → 평창 바로 예매',
+        ctaNote: '열면 시간표가 바로 나와요 (네이버 기차 예매)',
       },
       {
         kind: 'BUS',
@@ -291,8 +293,10 @@ export const INFO = {
         time: '약 1시간 50분',
         fare: '14,800원 (우등)',
         extra: '하루 8회 (06:40 첫차 ~ 20:20 막차, 13:50편만 일반 11,400원) · 봉평과 가까움',
+        // 티머니는 외부에서 출발·도착을 미리 넣을 수 없음 (보안 토큰 필요) → 선택 안내만
         href: 'https://txbus.t-money.co.kr',
         cta: '시외버스 예매',
+        ctaNote: '출발 "동서울" · 도착 "장평" 선택',
       },
     ],
     caution: '※ 2026년 11월 23일 시간표 조회 기준. 출발 전 예매 사이트에서 꼭 다시 확인하세요.',
@@ -318,7 +322,7 @@ export type Review = { text: string; who: string; initial: string; stars: number
 export const REVIEWS: { avg: string; count: string; source: string; items: Review[] } = {
   avg: '4.6',
   count: '(사람 응답자 1명은 5.0 · 나머지는 사람 아님)',
-  source: '사람 후기는 디자인씽킹 6조 평창 거주 경험자 인터뷰 발췌. "가상 후기"는 사람이 아닌 분들이 쓴 설정입니다',
+  source: '사람 후기는 평창 거주 경험자 실제 인터뷰 발췌. "가상 후기"는 사람이 아닌 분들이 쓴 설정입니다',
   items: [
     { text: '스위스 갔었는데, 진짜 평창이랑 똑같아요', who: '평창 거주 경험 20대', initial: '평', stars: 5, kind: 'interview' },
     { text: '사람들이 자꾸 저보고 알프스 양이래요. 저 대관령 토박이인데요. 건초는 맛있었음', who: '대관령 양떼목장 양 3호', initial: '양', stars: 5, kind: 'fiction', color: '#8a9a5b' },
@@ -392,7 +396,7 @@ export const COURSES: Course[] = [
     price: '99,000원',
     discount: '스위스 대비 98% 할인',
     tags: ['여름 출발', '1박2일', '서울출발', '버스여행'],
-    origin: '서울 (집결지 추후 안내)',
+    origin: '서울',
     period: '1박 2일',
     places: '대관령 양떼목장, 발왕산 케이블카, 평창올림픽기념관, 알펜시아 스키점프대, 삼양라운드힐, 치즈체험장, 고랭지배추 농원',
     stay: '평창 스위스마을 펜션 (진짜 스위스 아님)',
@@ -435,7 +439,7 @@ export const COURSES: Course[] = [
     price: '149,000원',
     discount: '스위스 대비 97% 할인',
     tags: ['여름 출발', '2박3일', '서울출발', '버스여행'],
-    origin: '서울 (집결지 추후 안내)',
+    origin: '서울',
     period: '2박 3일',
     places: '입문 코스 전 일정 + 선자령, 슬라이딩파크, 육백마지기, 봉평 이효석문화마을',
     stay: '평창 스위스마을 펜션 2박 (연박이라 짐 안 옮겨도 됨)',
@@ -497,7 +501,7 @@ export const HOMESHOPPING = {
   price: '99,000원',
   caption: '[평스투어 입문 코스] 양떼목장+발왕산+별보기 1박2일',
   poster: 'sheep2',
-  noVideo: '방송 준비 중입니다. 곧 찾아뵙겠습니다 (영상 제작 중)',
+  noVideo: '지금은 방송 시간이 아닙니다. 재방송을 기다려 주세요',
 };
 
 // ─────────────────────────────────────────────
@@ -665,12 +669,12 @@ export const SHOP = {
   sub: '해외(같은 국내)에서 직구해온 스위스(보다 더 좋은) 굿즈.',
   setTitle: '코스 고객 전용 세트',
   shipping: [
-    '배송: 실제로 배송되지 않습니다 (과제). 마음으로 보내드립니다.',
+    '배송: 실제로 배송되지 않습니다. 마음으로 보내드립니다.',
     '배송비: 0원 (스위스에서 오지 않으므로)',
     '교환·반품: 상품을 받지 않으셨으므로 교환·반품할 것도 없습니다.',
     '결제는 절대 일어나지 않습니다. 실제로 판매하지 않는 상품입니다.',
   ],
-  receiptNote: '실제 결제는 일어나지 않았습니다. 돈도 빠져나가지 않았습니다. (디자인씽킹 과제)',
+  receiptNote: '실제 결제는 일어나지 않았습니다. 돈도 빠져나가지 않았습니다.',
 };
 
 export const POLAROID_QUOTE = { a: '1박', b: '하는데', c: '비행기', d: '0번' };
@@ -683,8 +687,8 @@ export const DUTY_FREE = {
 
 export const FOOTER = {
   disclaimer:
-    '평창 스위스 투어(평스투어)는 실존하지 않는 여행사입니다. 한림대학교 디자인씽킹 6조 「쿠팡산 스위스」 텀과제 결과물이며 실제 상품을 판매하거나 예약을 받지 않습니다. 교통·관광지 정보는 실제 정보입니다.',
-  team: '디자인씽킹 6조 쿠팡산 스위스 · 화영 채빈 은빈 아리 성민 도연',
+    '평창 스위스 투어(평스투어)는 실존하지 않는 가상 여행사이며, 실제 상품을 판매하거나 예약을 받지 않습니다. 교통·관광지 정보는 실제 정보입니다.',
+  team: '',
 };
 
 // ─────────────────────────────────────────────

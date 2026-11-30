@@ -213,7 +213,7 @@ export default function CoursePage({ course, onBook }: { course: Course; onBook:
           <button onClick={() => onBook(course.id)} className="btn-orange h-[50px] w-[260px] text-[18px]">
             이 코스로 발권 »
           </button>
-          <p className="text-[11px] text-gray-500">※ 실존하지 않는 여행사입니다. 실제 예약·결제는 되지 않습니다 (과제).</p>
+          <p className="text-[11px] text-gray-500">※ 실존하지 않는 여행사입니다. 실제 예약·결제는 되지 않습니다.</p>
         </div>
       </div>
     </div>

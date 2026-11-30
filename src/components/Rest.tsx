@@ -119,7 +119,8 @@ export function TravelInfo() {
               <dt className="font-semibold text-gray-500">참고</dt>
               <dd className="text-gray-600">{r.extra}</dd>
             </dl>
-            <div className="flex justify-end px-5 pb-4">
+            <div className="flex flex-wrap items-center justify-end gap-x-3 gap-y-1 px-5 pb-4">
+              {r.ctaNote && <span className="text-[12px] text-gray-500">{r.ctaNote}</span>}
               <a href={r.href} target="_blank" rel="noreferrer" className="btn-orange inline-flex items-center gap-1.5 px-4 py-1.5 text-[13px]">
                 {r.cta} <ExternalLink size={13} />
               </a>
@@ -297,7 +298,7 @@ export function Footer() {
       )}
       <p className="mt-4 text-[13px] text-navy">© 2026 평스투어. 모든 권리 보유 (아마도).</p>
       <p className="mx-auto mt-6 max-w-3xl text-[12px] leading-relaxed text-gray-500">{FOOTER.disclaimer}</p>
-      <p className="mt-2 text-[11px] text-gray-500">{FOOTER.team}</p>
+      {FOOTER.team && <p className="mt-2 text-[11px] text-gray-500">{FOOTER.team}</p>}
       <details className="mx-auto mt-6 max-w-3xl text-left text-[11px] text-gray-500">
         <summary className="cursor-pointer text-center">사진 출처 (Wikimedia Commons)</summary>
         <ul className="mt-2 space-y-0.5">

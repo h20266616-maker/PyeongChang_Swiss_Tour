@@ -392,7 +392,7 @@ export function KakaoTourMap({ fallback }: { fallback: ReactNode }) {
             {fallback}
             <p className="absolute inset-x-3 bottom-3 flex items-center gap-1.5 bg-white/90 px-3 py-2 text-[12px] text-gray-600">
               <MapPin size={14} />
-              {state === 'nokey' ? '실제 지도 준비 중 — 목록의 "길찾기"로 카카오맵에서 위치를 볼 수 있어요.' : '지도를 불러오지 못했어요. 목록의 "길찾기"를 이용해 주세요.'}
+              {state === 'nokey' ? '목록의 "길찾기"로 카카오맵에서 위치를 볼 수 있어요.' : '지도를 불러오지 못했어요. 목록의 "길찾기"를 이용해 주세요.'}
             </p>
           </div>
         ) : (

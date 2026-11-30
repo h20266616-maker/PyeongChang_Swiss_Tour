@@ -214,7 +214,7 @@ export function DutyBanner() {
 /** 성민 캐릭터 이미지 오기 전 임시 양 일러스트 (config.ts CHARACTER_IMAGES 넣으면 교체) */
 function SheepIcon() {
   return (
-    <svg viewBox="0 0 96 96" className="h-[84px] w-[84px]" role="img" aria-label="평치양 (임시 일러스트)">
+    <svg viewBox="0 0 96 96" className="h-[84px] w-[84px]" role="img" aria-label="평치양">
       <g fill="#fff" stroke="#d9dde3" strokeWidth="2">
         <circle cx="34" cy="50" r="14" />
         <circle cx="48" cy="44" r="16" />

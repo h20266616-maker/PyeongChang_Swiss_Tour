@@ -215,7 +215,7 @@ function CartDrawer() {
                   장바구니 비우기
                 </button>
               )}
-              <p className="mt-2 text-center text-[11px] text-gray-500">※ 실제 결제는 일어나지 않습니다 (과제)</p>
+              <p className="mt-2 text-center text-[11px] text-gray-500">※ 실제 결제는 일어나지 않습니다</p>
             </div>
           </motion.aside>
         </motion.div>
