@@ -677,6 +677,30 @@ export const SHOP = {
   receiptNote: '실제 결제는 일어나지 않았습니다. 돈도 빠져나가지 않았습니다.',
 };
 
+// ── 쿠팡산 스위스 = 쿠팡 같은 쇼핑몰 패러디 요소 (실제 쿠팡 로고·상표 X, 전부 양 버전) ──
+export const SHOP_PARODY = {
+  delivery: '양켓배송', // 로켓배송 패러디
+  arrive: '내일(이론상) 도착 보장',
+  arriveDetail: '지금 주문하면 양이 대관령에서 출발합니다 (걸어서)',
+  member: '메에회원', // 와우회원 패러디
+  memberPerks: ['양켓배송 무료', '무료 반품 (받은 게 없으니까)', '30일 무료체험 (양이 30일 따라다님)'],
+  memberCta: '메에회원 가입하기',
+  memberJoined: '가입 완료! 이제 양이 30일 동안 따라다닙니다',
+  seller: '판매자: 평스투어 직구센터 (대관령 1호점)',
+  // 정가 대신 "스위스 현지가" (스위스에서 사면 이 정도라는 설정)
+  swissLabel: '스위스 현지가',
+  // 카드 광고 슬롯 (상품 id)
+  sponsoredId: 'haskap-cereal',
+  ads: [
+    { logo: 'watch', name: '대관양 시계', copy: '스위스 시계보다 정확합니다', sub: '(대관령 기준 · 양이 직접 맞춤)' },
+    { logo: 'yangwingchip', name: '양윙칩', copy: '신제품 알프스맛 출시', sub: '(원재료: 대관령 감자 100%)' },
+  ],
+  searchPlaceholder: '찾고 싶은 스위스를 검색하세요 (평창만 나옴)',
+};
+
+/** 사이트 만들 때 쓴 도구 (푸터 맨 아래) */
+export const MADE_WITH = ['Figma', 'React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Kakao Maps API', 'YouTube', 'Google Fonts', 'Lucide Icons', 'Wikimedia Commons', 'GitHub', 'Vercel', 'Claude Code', 'Antigravity'];
+
 export const POLAROID_QUOTE = { a: '1박', b: '하는데', c: '비행기', d: '0번' };
 
 export const DUTY_FREE = {

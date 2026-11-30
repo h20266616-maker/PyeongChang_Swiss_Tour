@@ -2,7 +2,7 @@ import { useState, type MouseEvent } from 'react';
 import { BusFront, Check, ExternalLink, TrainFront } from 'lucide-react';
 import credits from '../credits.json';
 import { EXHIBIT_SITE_URL, INSTAGRAM_ID, INSTAGRAM_URL } from '../config';
-import { COURSES, FOOTER, INFO, NAV, PARTNERS, PARTNERS_NOTE, POLAROID_QUOTE, REVIEWS, TOURS, type Tour } from '../content';
+import { COURSES, FOOTER, INFO, MADE_WITH, NAV, PARTNERS, PARTNERS_NOTE, POLAROID_QUOTE, REVIEWS, TOURS, type Tour } from '../content';
 import { navigate } from '../router';
 import { Pin, SectionTitle, photo } from './Common';
 import { KakaoTourMap } from './KakaoMap';
@@ -312,6 +312,16 @@ export function Footer() {
           ))}
         </ul>
       </details>
+      <div className="mx-auto mt-6 max-w-3xl border-t border-line pt-4">
+        <p className="text-[11px] font-bold tracking-[0.2em] text-gray-500">MADE WITH</p>
+        <ul className="mt-2 flex flex-wrap justify-center gap-1.5">
+          {MADE_WITH.map((t) => (
+            <li key={t} className="rounded-full border border-line bg-white px-2.5 py-0.5 text-[11px] text-gray-600">
+              {t}
+            </li>
+          ))}
+        </ul>
+      </div>
     </footer>
   );
 }

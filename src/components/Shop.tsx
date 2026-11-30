@@ -1,11 +1,12 @@
 import { useMemo, useState, type MouseEvent } from 'react';
-import { ChevronRight, Cookie, Gift, Package, PawPrint, Plus, Shirt } from 'lucide-react';
-import { GOODS, GOODS_CATEGORIES, SHOP, courseById, type Goods, type GoodsBadge, type GoodsCategory } from '../content';
+import { ChevronRight, Cookie, Gift, Package, PawPrint, Plus, Rocket, Search, Shirt } from 'lucide-react';
+import { GOODS, GOODS_CATEGORIES, SHOP, SHOP_PARODY as P, courseById, type Goods, type GoodsBadge, type GoodsCategory } from '../content';
 
 export const goodsImg = (name: string) => `${import.meta.env.BASE_URL}goods/${name}.jpg`;
 import { Stepper, unitPrice, useCart, won } from '../cart';
 import { navigate } from '../router';
 import { SectionTitle } from './Common';
+import { PartnerLogo } from './PartnerLogos';
 
 /* ───────── 굿즈 이미지 (성민 시안: public/goods/). 사진 없는 상품만 아이콘 자리표시 ───────── */
 const CAT_STYLE: Record<GoodsCategory, { icon: typeof Gift; bg: string; fg: string }> = {
@@ -51,6 +52,45 @@ function Wool({ n, big }: { n: number; big?: boolean }) {
   );
 }
 
+/* ───────── 쿠팡산 스위스 패러디 요소 (양켓배송 · 스위스 현지가 · 별점 · 광고) ───────── */
+/** 스위스에서 사면 이 정도라는 설정 가격 (할인율 계산용) */
+const swissPrice = (p: number) => Math.ceil((p * 2.4) / 1000) * 1000 - 100;
+const pct = (p: number) => Math.round((1 - p / swissPrice(p)) * 100);
+const stars = (g: Goods) => (g.popularity >= 90 ? 5 : g.popularity >= 75 ? 4.5 : 4);
+const reviewCount = (g: Goods) => (g.popularity * 13 + g.id.length * 7).toLocaleString('ko-KR');
+
+export function Yangket({ big }: { big?: boolean }) {
+  return (
+    <span className={`inline-flex items-center gap-0.5 font-extrabold italic text-[#0a6fd6] ${big ? 'text-[14px]' : 'text-[11px]'}`}>
+      <Rocket size={big ? 15 : 12} strokeWidth={2.4} className="-rotate-12" /> {P.delivery}
+    </span>
+  );
+}
+
+function Stars({ g }: { g: Goods }) {
+  const s = stars(g);
+  return (
+    <span className="flex items-center gap-1 text-[11px] text-gray-500" aria-label={`별점 ${s}점, 리뷰 ${reviewCount(g)}개`}>
+      <span className="tracking-[-1px] text-[#f5a623]" aria-hidden>
+        {'★'.repeat(Math.floor(s))}
+        {s % 1 ? '☆' : ''}
+      </span>
+      ({reviewCount(g)})
+    </span>
+  );
+}
+
+function SwissPrice({ n, big }: { n: number; big?: boolean }) {
+  return (
+    <p className={`flex items-baseline gap-1.5 ${big ? 'text-[13px]' : 'text-[11px]'}`}>
+      <b className={`text-[#e60023] ${big ? 'text-[18px]' : 'text-[13px]'}`}>{pct(n)}%</b>
+      <s className="text-gray-400">
+        {P.swissLabel} {won(swissPrice(n))}
+      </s>
+    </p>
+  );
+}
+
 const go = (id: string) => (e: MouseEvent) => {
   e.preventDefault();
   navigate(`/duty-free/${id}`);
@@ -68,6 +108,7 @@ export function GoodsCard({ g }: { g: Goods }) {
             <Badge b={g.badge} />
           </span>
         )}
+        {g.id === P.sponsoredId && <span className="absolute right-2 top-2 rounded-sm border border-gray-300 bg-white/90 px-1 text-[10px] font-semibold text-gray-500">광고</span>}
         {g.soldOut && (
           <span className="absolute inset-0 flex items-center justify-center bg-white/65">
             <span className="border-2 border-gray-600 px-3 py-1 text-[14px] font-extrabold tracking-widest text-gray-700">품절</span>
@@ -81,7 +122,13 @@ export function GoodsCard({ g }: { g: Goods }) {
         </a>
         <p className="mt-1 line-clamp-1 text-[12px] text-gray-500">{g.summary}</p>
         <div className="mt-auto pt-2">
+          <SwissPrice n={g.price} />
           <Wool n={g.price} />
+          <div className="mt-0.5 flex flex-wrap items-center gap-x-1.5">
+            <Yangket />
+            <span className="text-[11px] font-semibold text-[#2e8b2e]">{P.arrive}</span>
+          </div>
+          <Stars g={g} />
         </div>
         <button
           onClick={() => add(g.id)}
@@ -106,19 +153,64 @@ export function ShopPage() {
   const [cat, setCat] = useState<(typeof GOODS_CATEGORIES)[number]>('전체');
   const [sort, setSort] = useState<Sort>('popular');
   const [showSold, setShowSold] = useState(true);
+  const [q, setQ] = useState('');
+  const [joined, setJoined] = useState(false);
   const { add } = useCart();
 
   const sets = GOODS.filter((g) => g.category === '세트');
   const list = useMemo(() => {
-    const l = GOODS.filter((g) => g.category !== '세트' && (cat === '전체' || g.category === cat) && (showSold || !g.soldOut));
+    const k = q.trim();
+    const l = GOODS.filter((g) => g.category !== '세트' && (cat === '전체' || g.category === cat) && (showSold || !g.soldOut) && (!k || `${g.name} ${g.summary}`.includes(k)));
     return [...l].sort((a, b) => (sort === 'popular' ? b.popularity - a.popularity : a.price - b.price) || Number(!!a.soldOut) - Number(!!b.soldOut));
-  }, [cat, sort, showSold]);
+  }, [cat, sort, showSold, q]);
 
   return (
     <div className="px-4 pb-24 pt-10">
       <Crumbs here="(직구) 면세점" />
       <div className="mt-6">
         <SectionTitle black={SHOP.title} blue={SHOP.accent} sub={SHOP.sub} />
+      </div>
+
+      {/* 검색창 + 광고 배너 + 메에회원 (쇼핑몰 패러디) */}
+      <div className="mx-auto mb-10 max-w-[1100px] space-y-3">
+        <form
+          role="search"
+          onSubmit={(e) => {
+            e.preventDefault();
+            document.getElementById('goods-list')?.scrollIntoView({ behavior: 'smooth' });
+          }}
+          className="flex h-[46px] items-center rounded-full border-2 border-[#0a6fd6] bg-white pl-4 pr-1.5"
+        >
+          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder={P.searchPlaceholder} aria-label="굿즈 검색" className="min-w-0 flex-1 bg-transparent text-[14px] outline-none" />
+          <button aria-label="검색" className="flex h-[36px] w-[36px] items-center justify-center rounded-full bg-[#0a6fd6] text-white">
+            <Search size={17} />
+          </button>
+        </form>
+        <div className="grid gap-3 md:grid-cols-2">
+          {P.ads.map((a) => (
+            <div key={a.name} className="card-shadow relative flex items-center gap-4 bg-white px-4 py-3">
+              <span className="absolute right-2 top-1.5 rounded-sm border border-gray-300 px-1 text-[10px] font-semibold text-gray-500">광고</span>
+              <span className="w-[110px] shrink-0 [&_svg]:h-[44px] [&_svg]:w-auto">
+                <PartnerLogo name={a.name} logo={a.logo} />
+              </span>
+              <span className="min-w-0">
+                <b className="block text-[15px]">{a.copy}</b>
+                <span className="text-[12px] text-gray-500">{a.sub}</span>
+              </span>
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-col gap-2 rounded-md bg-[#eaf3fd] px-4 py-3 md:flex-row md:items-center md:justify-between">
+          <p className="text-[13px]">
+            <b className="mr-2 italic text-[#0a6fd6]">{P.member}</b>
+            {joined ? P.memberJoined : P.memberPerks.join(' · ')}
+          </p>
+          {!joined && (
+            <button onClick={() => setJoined(true)} className="shrink-0 rounded-full bg-[#0a6fd6] px-4 py-1.5 text-[13px] font-bold text-white">
+              {P.memberCta}
+            </button>
+          )}
+        </div>
       </div>
 
       {/* 코스 고객 전용 세트 */}
@@ -157,7 +249,7 @@ export function ShopPage() {
       </div>
 
       {/* 카테고리 + 정렬 */}
-      <div className="mx-auto mt-14 max-w-[1100px]">
+      <div id="goods-list" className="mx-auto mt-14 max-w-[1100px] scroll-mt-20">
         <div className="flex flex-col gap-3 border-b-2 border-navy pb-2 md:flex-row md:items-end md:justify-between">
           <div role="tablist" aria-label="카테고리" className="-mx-1 flex overflow-x-auto [scrollbar-width:none]">
             {GOODS_CATEGORIES.map((c) => (
@@ -189,7 +281,9 @@ export function ShopPage() {
             <GoodsCard key={g.id} g={g} />
           ))}
         </div>
-        {list.length === 0 && <p className="py-16 text-center text-[14px] text-gray-500">이 카테고리에는 판매 중인 굿즈가 없어요.</p>}
+        {list.length === 0 && (
+          <p className="py-16 text-center text-[14px] text-gray-500">{q.trim() ? `'${q.trim()}'은(는) 진짜 스위스에만 있어요. 평창 굿즈로 다시 검색해 보세요.` : '이 카테고리에는 판매 중인 굿즈가 없어요.'}</p>
+        )}
       </div>
     </div>
   );
@@ -273,9 +367,23 @@ export function GoodsDetail({ g }: { g: Goods }) {
           <p className="text-[13px] font-semibold text-brand">{g.category === '세트' && g.course ? `${courseById(g.course).short} 탑승객 전용 세트` : g.category}</p>
           <h1 className="mt-1 text-[22px] font-bold leading-snug md:text-[26px]">{g.name}</h1>
           <p className="mt-1 text-[14px] text-gray-600">{g.summary}</p>
+          <div className="mt-1">
+            <Stars g={g} />
+          </div>
           <div className="mt-4 border-y border-line py-4">
+            <SwissPrice n={g.price} big />
             <Wool n={g.price} big />
             <p className="mt-1 text-[12px] text-gray-500">배송비 0원 · 실제 판매 상품 아님</p>
+            <div className="mt-3 rounded border border-line bg-white px-3 py-2.5 text-[13px]">
+              <p className="flex flex-wrap items-center gap-x-2">
+                <Yangket big />
+                <b className="text-[#2e8b2e]">{P.arrive}</b>
+              </p>
+              <p className="mt-0.5 text-gray-600">{P.arriveDetail}</p>
+              <p className="mt-1 text-[12px] text-gray-500">
+                <b className="italic text-[#0a6fd6]">{P.member}</b> 추가 할인 0원 (원래 싸서) · {P.seller}
+              </p>
+            </div>
           </div>
 
           <div className="mt-4 grid grid-cols-[64px_1fr] items-center gap-x-3 gap-y-3 text-[14px]">
@@ -364,7 +472,7 @@ export function GoodsDetail({ g }: { g: Goods }) {
       {/* 함께 사면 좋은 굿즈 */}
       <div className="mx-auto mt-6 max-w-[1100px]">
         <h2 className="mb-4 text-[18px] font-bold">
-          함께 사면 좋은 <span className="text-brand">굿즈</span>
+          이 상품을 본 고객님이 <span className="text-brand">함께 본 굿즈</span>
         </h2>
         <div className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
           {related.map((r) => (
