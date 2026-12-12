@@ -276,7 +276,7 @@ export function Guides() {
           </div>
           <div className="absolute bottom-3 left-4 flex items-center gap-2 text-white [text-shadow:0_1px_3px_rgba(0,0,0,.5)]">
             <span className="rounded bg-white/90 px-1.5 py-0.5">
-              <img src="/logo/logo-horizontal.png" alt="평스투어" className="h-[14px] w-auto" />
+              <img src="/logo/logo-sheep.png" alt="평스투어" className="h-[20px] w-auto" />
             </span>
             {TOURS.map((_, k) => (
               <span key={k} className={`hidden h-2.5 w-2.5 rounded-full border border-white sm:block ${k === i ? 'bg-white' : ''}`} />
