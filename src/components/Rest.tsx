@@ -273,7 +273,7 @@ export function Footer() {
         </a>
         {EXHIBIT_SITE_URL && (
           <a href={EXHIBIT_SITE_URL} target="_blank" rel="noreferrer" className="underline">
-            프로젝트 소개
+            전시 사이트
           </a>
         )}
       </nav>

@@ -27,7 +27,7 @@ export const INSTAGRAM_URL = INSTAGRAM_ID ? `https://www.instagram.com/${INSTAGR
 export const LOGO_IMAGE = '/logo/logo-pst.png'; // 팀 공식 로고 (양 + 평스투어 + 케이블카, 팀이 보낸 원본 PNG)
 
 /** 은빈 전시용 소개 웹사이트 */
-export const EXHIBIT_SITE_URL = '';
+export const EXHIBIT_SITE_URL = 'https://pyeongstour.vercel.app';
 
 /** 성민 캐릭터 이미지 (가이드 소개 카드). 비워두면 양 일러스트 */
 export const CHARACTER_IMAGES: Record<string, string> = {

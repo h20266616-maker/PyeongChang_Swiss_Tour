@@ -15,7 +15,7 @@ export function GuideSheep({ say, className = '', bubbleSide = 'left', bubbleCla
     <div className={`pointer-events-none relative aspect-[318/420] select-none ${className}`}>
       {/* 가이드 깃발 (앞발에 쥔 것처럼 왼쪽에) */}
       <motion.svg
-        viewBox="0 0 60 150"
+        viewBox="0 0 82 150"
         className="absolute -left-[22%] -top-[26%] h-[100%] w-auto"
         style={{ transformOrigin: '8px 140px' }}
         animate={reduce ? undefined : { rotate: [-4, 4, -4] }}
@@ -24,9 +24,9 @@ export function GuideSheep({ say, className = '', bubbleSide = 'left', bubbleCla
       >
         <line x1="8" y1="8" x2="8" y2="148" stroke="#6b4a2b" strokeWidth="3.5" strokeLinecap="round" />
         <circle cx="8" cy="7" r="4" fill="#f2b705" />
-        {/* 공식 로고 아이콘 깃발 (public/logo/logo-icon.png) */}
-        <path d="M10 11 H56 L50 25.5 L56 40 H10 Z" fill="#fff" stroke="#0f8f84" strokeWidth="2" strokeLinejoin="round" />
-        <image href="/logo/logo-icon.png" x="15" y="14" width="29" height="23" preserveAspectRatio="xMidYMid meet" />
+        {/* 공식 로고 깃발 (public/logo/logo-pst.png) */}
+        <path d="M10 11 H78 L71 27 L78 43 H10 Z" fill="#fff" stroke="#0f8f84" strokeWidth="2" strokeLinejoin="round" />
+        <image href="/logo/logo-pst.png" x="13" y="14" width="56" height="26" preserveAspectRatio="xMidYMid meet" />
       </motion.svg>
 
       <motion.img
