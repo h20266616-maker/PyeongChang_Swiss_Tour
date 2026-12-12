@@ -3,6 +3,8 @@ import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { BusFront, Download, RotateCcw, X } from 'lucide-react';
 import { PASS } from '../content';
 import type { TicketData } from '../ticket';
+import { INSTAGRAM_ID } from '../config';
+import { SHEEP_CUT } from './GuideSheep';
 export { makeBookingNo, type TicketData } from '../ticket';
 
 const Instagram = ({ size = 17 }: { size?: number }) => (
@@ -154,6 +156,7 @@ function loadImg(src: string) {
 async function compose(src: string, kind: 'pdf' | 'story', course: string) {
   const img = await loadImg(src);
   const logo = await loadImg('/logo/logo-pst.png').catch(() => null);
+  const sheep = kind === 'story' ? await loadImg(SHEEP_CUT).catch(() => null) : null;
   const [W, H] = kind === 'pdf' ? [2480, 1754] : [1080, 1920];
   const c = document.createElement('canvas');
   c.width = W;
@@ -168,13 +171,14 @@ async function compose(src: string, kind: 'pdf' | 'story', course: string) {
   const w = img.width * s;
   const h = img.height * s;
   const x = (W - w) / 2;
-  const y = kind === 'pdf' ? 330 : (H - h) / 2 + 40;
+  // 스토리: 위쪽에 탑승권, 아래쪽에 평ㅊ양 + 인스타 태그 (인스타 화면 위·아래 UI에 안 가리게 250~1670 안쪽)
+  const y = kind === 'pdf' ? 330 : 560;
   g.textAlign = 'center';
   if (kind === 'pdf') {
     if (logo) g.drawImage(logo, 120, 80, (logo.width / logo.height) * 110, 110);
     g.fillStyle = '#1d2a6b';
     g.font = font(800, 80);
-    g.fillText('탑승권 (BOARDING PASS)', W / 2, 170);
+    g.fillText('탑승권 · BOARDING PASS', W / 2, 170);
     g.fillStyle = '#2a6db5';
     g.font = font(700, 52);
     g.fillText(course, W / 2, 255);
@@ -200,9 +204,35 @@ async function compose(src: string, kind: 'pdf' | 'story', course: string) {
     g.font = font(800, 64);
     g.fillText('스위스 가려다 평창 확정', W / 2, y - 40);
     g.drawImage(img, x, y, w, h);
+    // 평ㅊ양 + 말풍선: 태그하고 인증하기
+    const top = y + h + 70;
+    if (sheep) {
+      const sh = 470;
+      const sw = (sheep.width / sheep.height) * sh;
+      g.drawImage(sheep, 110, top + 20, sw, sh);
+    }
+    const bx = 470, bw = 520, bh = 230, by = top + 40;
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.roundRect(bx, by, bw, bh, 36);
+    g.fill();
+    g.beginPath(); // 말풍선 꼬리 (평ㅊ양 쪽)
+    g.moveTo(bx + 2, by + 120);
+    g.lineTo(bx - 50, by + 170);
+    g.lineTo(bx + 4, by + 170);
+    g.fill();
+    g.fillStyle = '#1d2a6b';
+    g.font = font(700, 38);
+    g.fillText('평창 다녀왔으면', bx + bw / 2, by + 72);
+    g.fillStyle = '#04826a';
+    g.font = font(900, 54);
+    g.fillText(`@${INSTAGRAM_ID}`, bx + bw / 2, by + 140);
+    g.fillStyle = '#1d2a6b';
+    g.font = font(700, 38);
+    g.fillText('태그하고 인증하기!', bx + bw / 2, by + 196);
     g.fillStyle = 'rgba(255,255,255,.75)';
     g.font = font(600, 34);
-    g.fillText('pyeong-chang-swiss-tour.vercel.app', W / 2, y + h + 110);
+    g.fillText('pyeong-chang-swiss-tour.vercel.app', W / 2, top + 560);
   }
   return c;
 }
