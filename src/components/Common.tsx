@@ -99,7 +99,7 @@ export function TrustBadges() {
         <circle cx="25" cy="25" r="21" fill="#e9a400" />
         <circle cx="25" cy="25" r="16" fill="#2c1a00" />
         <text x="25" y="22" textAnchor="middle" fontSize="5.6" fontWeight="800" fill="#ffcf4a" fontFamily="Pretendard">BEST TOUR</text>
-        <text x="25" y="29" textAnchor="middle" fontSize="5.6" fontWeight="800" fill="#ffcf4a" fontFamily="Pretendard">EVER(?)</text>
+        <text x="25" y="29" textAnchor="middle" fontSize="5.6" fontWeight="800" fill="#ffcf4a" fontFamily="Pretendard">EVER</text>
       </svg>
       {/* 2026 */}
       <svg width="58" height="26" viewBox="0 0 58 26" aria-label="2026">

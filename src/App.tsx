@@ -64,7 +64,7 @@ export default function App() {
               </a>
             ))}
             <a href="/duty-free" onClick={toShop} className="btn-green flex items-center gap-1.5 px-4 py-1.5 text-[14px]">
-              <ShoppingBag size={15} /> (직구) 면세점
+              <ShoppingBag size={15} /> 직구 면세점
             </a>
             <CartButton />
           </nav>

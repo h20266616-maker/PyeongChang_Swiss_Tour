@@ -355,7 +355,7 @@ export function KakaoTourMap({ fallback }: { fallback: ReactNode }) {
                     {s.when}
                   </p>
                   <p className="text-[15px] font-semibold">{s.name}</p>
-                  <p className="truncate text-gray-500">{tbd ? '장소 확정 전 (업체 정해지면 지도에 표시)' : p ? p.address : s.desc}</p>
+                  <p className="truncate text-gray-500">{tbd ? '업체가 정해지면 지도에 표시돼요' : p ? p.address : s.desc}</p>
                 </div>
                 {tourFor(s.id) && (
                   <a

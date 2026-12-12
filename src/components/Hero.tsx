@@ -113,7 +113,7 @@ export default function Hero({ course, onCourse }: { course: CourseId; onCourse:
   return (
     <section id="ticket" className="relative scroll-mt-[90px]">
       <div className="relative min-h-[640px] overflow-hidden md:h-[640px]">
-        <img src={photo('sheep1')} alt="초록 언덕 위에서 풀을 뜯는 양떼와 먼 산 (사실 대관령)" className="absolute inset-0 h-full w-full object-cover" />
+        <img src={photo('sheep1')} alt="초록 언덕 위에서 풀을 뜯는 양떼와 먼 산, 사실 대관령" className="absolute inset-0 h-full w-full object-cover" />
 
         {/* 나무 표지판 */}
         <WoodSign text={BOOKING.signText} />

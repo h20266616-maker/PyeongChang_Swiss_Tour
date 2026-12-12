@@ -65,7 +65,7 @@ function WoolBank() {
         <path d="M24 62 H 52" />
       </g>
       <text x="80" y="50" fontFamily={DOH} fontSize="36" fill="#0b2d63">양털은행</text>
-      <text x="81" y="70" fontFamily="Pretendard, sans-serif" fontWeight="700" fontSize="11" letterSpacing="3.2" fill="#c98f12">WOOL BANK OF KOREA(?)</text>
+      <text x="81" y="70" fontFamily="Pretendard, sans-serif" fontWeight="700" fontSize="11" letterSpacing="3.2" fill="#c98f12">WOOL BANK OF KOREA</text>
     </svg>
   );
 }
@@ -98,7 +98,7 @@ function AirPyeongchang() {
       <text x="84" y="44" fontFamily="Pretendard, sans-serif" fontWeight="900" fontSize="25" letterSpacing="1" fill="#0a3d91">AIR</text>
       <text x="138" y="44" fontFamily="Pretendard, sans-serif" fontWeight="900" fontSize="25" fill="#00a3e0">PC</text>
       <text x="85" y="72" fontFamily={DOH} fontSize="27" fill="#0a3d91">에어평창</text>
-      <text x="190" y="72" fontFamily="Pretendard, sans-serif" fontWeight="600" fontSize="9" fill="#00a3e0">(버스임)</text>
+      <text x="190" y="72" fontFamily="Pretendard, sans-serif" fontWeight="600" fontSize="9" fill="#00a3e0">버스임</text>
     </svg>
   );
 }
@@ -123,7 +123,7 @@ function MacgyvyangSpoon() {
       <path d="M12 16 H 64 V 46 C 64 64, 50 74, 38 80 C 26 74, 12 64, 12 46 Z" fill="#d52b1e" />
       <path d="M33 30 h10 v10 h10 v10 h-10 v10 h-10 v-10 h-10 v-10 h10 z" fill="#fff" />
       <text x="76" y="46" fontFamily="Pretendard, sans-serif" fontWeight="900" fontSize="24" letterSpacing="1" fill="#d52b1e">MACGYVYANG</text>
-      <text x="77" y="68" fontFamily={DOH} fontSize="15" fill="#333">맥가이양 숟가락 · SWISS(?) MADE</text>
+      <text x="77" y="68" fontFamily={DOH} fontSize="15" fill="#333">맥가이양 숟가락 · SWISS MADE</text>
     </svg>
   );
 }

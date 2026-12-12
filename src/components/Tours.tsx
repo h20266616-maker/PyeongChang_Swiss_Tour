@@ -23,7 +23,7 @@ export function Courses({ onBook }: { onBook: (id: CourseId) => void }) {
         <h3 className="text-center text-[22px] font-semibold tracking-tight">
           시즌 한정 <span className="text-brand">추가 일정</span>
         </h3>
-        <p className="mt-1 text-center text-[13px] font-medium text-gray-600">출발 시기에 따라 두 코스 모두 자동 추가 (추가요금 없음)</p>
+        <p className="mt-1 text-center text-[13px] font-medium text-gray-600">출발 시기에 따라 두 코스 모두 자동 추가 · 추가요금 없음</p>
         <div className="mt-6 grid gap-5 sm:grid-cols-3">
           {SEASON_EXTRAS.map((s) => (
             <div key={s.when} className="card-shadow overflow-hidden bg-panel">
@@ -215,7 +215,7 @@ export function DutyBanner() {
 /** 성민 캐릭터 이미지 오기 전 임시 양 일러스트 (config.ts CHARACTER_IMAGES 넣으면 교체) */
 function SheepIcon() {
   return (
-    <svg viewBox="0 0 96 96" className="h-[84px] w-[84px]" role="img" aria-label="평치양">
+    <svg viewBox="0 0 96 96" className="h-[84px] w-[84px]" role="img" aria-label="평ㅊ양">
       <g fill="#fff" stroke="#d9dde3" strokeWidth="2">
         <circle cx="34" cy="50" r="14" />
         <circle cx="48" cy="44" r="16" />
@@ -242,7 +242,7 @@ export function Guides() {
   const t = TOURS[i];
   return (
     <section id="guides" className="scroll-mt-[90px] px-4 pb-20 pt-6">
-      <SectionTitle black="투어" blue="가이드" sub="평창(=스위스) 최고의 가이드들을 소개합니다. 사진을 고르고 투어 보기를 누르면 투어 페이지로 이동해요." />
+      <SectionTitle black="투어" blue="가이드" sub="평창, 아니 스위스 최고의 가이드들을 소개합니다. 사진을 고르고 투어 보기를 누르면 투어 페이지로 이동해요." />
       <div className="mx-auto max-w-[756px] border border-[#cfcfcf] bg-white p-[7px]">
         <div className="relative aspect-[740/490] overflow-hidden">
           <AnimatePresence mode="wait">
@@ -285,7 +285,7 @@ export function Guides() {
               {i + 1}/{TOURS.length}
             </span>
           </div>
-          {/* 평치양이 그 장소에서 진짜 투어하는 것처럼 (사진 바뀌면 걸어 들어옴) */}
+          {/* 평ㅊ양이 그 장소에서 진짜 투어하는 것처럼 (사진 바뀌면 걸어 들어옴) */}
           <AnimatePresence mode="wait">
             <motion.div
               key={t.id}

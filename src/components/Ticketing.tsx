@@ -51,7 +51,7 @@ export const Ticket = forwardRef<HTMLDivElement, { t: TicketData; stamped: boole
     ['승객', 'PASSENGER', t.name || '익명의 여행자'],
     ['코스', 'COURSE', t.course],
     ['출발일', 'DEPARTURE', t.date],
-    ['등급', 'CLASS', `${t.grade} (혜택 동일)`],
+    ['등급', 'CLASS', `${t.grade} · 혜택 동일`],
   ];
   return (
     <div ref={ref} className="relative flex w-full flex-col overflow-hidden rounded-lg bg-white text-[#111] shadow-[0_10px_30px_rgba(0,0,0,.35)] sm:flex-row">

@@ -1,12 +1,12 @@
 import { motion, useReducedMotion } from 'motion/react';
 import { MASCOT_NAME } from '../config';
 
-/** 배경 없는 평치양 (public/characters/*-cut.png, 흰 배경 잘라낸 버전) */
+/** 배경 없는 평ㅊ양 (public/characters/*-cut.png, 흰 배경 잘라낸 버전) */
 export const SHEEP_CUT = '/characters/pyeongchiyang-cut.png';
 export const SHEEP_ANGRY_CUT = '/characters/pyeongchiyang-angry-cut.png';
 
 /**
- * 투어 중인 평치양: 여행사 깃발 들고, 말풍선으로 한마디, 살짝 통통 튐.
+ * 투어 중인 평ㅊ양: 여행사 깃발 들고, 말풍선으로 한마디, 살짝 통통 튐.
  * 크기는 바깥에서 height 로 정함 (className 에 h-…)
  */
 export function GuideSheep({ say, className = '', bubbleSide = 'left', bubbleClassName = '', angry }: { say?: string; className?: string; bubbleSide?: 'left' | 'right'; bubbleClassName?: string; angry?: boolean }) {

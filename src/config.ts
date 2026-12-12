@@ -31,13 +31,13 @@ export const EXHIBIT_SITE_URL = '';
 
 /** 성민 캐릭터 이미지 (가이드 소개 카드). 비워두면 양 일러스트 */
 export const CHARACTER_IMAGES: Record<string, string> = {
-  dwaegwalyang: '/characters/pyeongchiyang.png', // 평치양 캐릭터 (성민)
+  dwaegwalyang: '/characters/pyeongchiyang.png', // 평ㅊ양 캐릭터 (성민)
 };
 
 // 굿즈 이미지는 content.ts GOODS의 images 에서 관리 (public/goods/<이름>.jpg)
 
-/** 마스코트 표기 (확정: 평치양) — 사이트 전체가 이 값을 따라감 */
-export const MASCOT_NAME = '평치양';
+/** 마스코트 표기 (확정: 평ㅊ양) — 사이트 전체가 이 값을 따라감 */
+export const MASCOT_NAME = '평ㅊ양';
 
 /**
  * 카카오맵 JavaScript 키 (Map of PyeongSwiss 실제 지도).

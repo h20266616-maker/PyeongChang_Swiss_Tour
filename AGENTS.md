@@ -31,25 +31,25 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 | `src/components/Ticketing.tsx` | 티켓 컴포넌트(21:217) + 발권기 애니메이션 화면(21:313), PDF 저장·인스타 스토리 이미지 |
 | `src/components/Shop.tsx` | 굿즈샵 목록 `/duty-free`(6:197), 굿즈 상세 `/duty-free/:id`(25:359), 굿즈 카드(2:39). 상품 데이터는 `content.ts`의 `GOODS` (임시값) |
 | `src/cart.tsx` | 장바구니 context + localStorage, 헤더 장바구니 버튼, 오른쪽 드로어, 결제 완료(?) 영수증(25:520). **실제 결제 없음** |
-| `src/components/SpotPage.tsx` | 투어 개별 페이지 `/spot/:id` (키키의 Start Tour 페이지). 데이터는 `content.ts`의 `TOURS` (코스 장소 기준 12개, 가이드 = 마스코트 평치양. 팀원 이름은 넣지 않음. 그 장소 사진이 없으면 근처 풍경 + `photoNote`로 "참고용" 표시) |
+| `src/components/SpotPage.tsx` | 투어 개별 페이지 `/spot/:id` (키키의 Start Tour 페이지). 데이터는 `content.ts`의 `TOURS` (코스 장소 기준 12개, 가이드 = 마스코트 평ㅊ양. 팀원 이름은 넣지 않음. 그 장소 사진이 없으면 근처 풍경 + `photoNote`로 "참고용" 표시) |
 | `src/components/KakaoMap.tsx` | Map of PyeongSwiss 카카오맵 실제 지도 (코스별 핀·동선). 장소 목록은 `content.ts`의 `MAP_ROUTES` (`query` 비어 있으면 "장소 확정 전") |
 | `src/components/CoursePage.tsx` | 코스 상세 페이지 (입문 20:166 / 정복 20:422) |
 | `src/components/Tours.tsx` | 투어 코스 카드 섹션(19:197), Duty Free 배너, Tour Guides 슬라이드. 구버전 Schedule 캐러셀은 코드만 남기고 숨김 |
 | `src/components/Rest.tsx` | Map, Partners, Travel Info(실제 교통+비교), Reviews, Polaroids, Footer |
-| `src/components/GuideSheep.tsx` | 투어하는 평치양 (배경 없는 캐릭터 + 깃발 + 말풍선) |
+| `src/components/GuideSheep.tsx` | 투어하는 평ㅊ양 (배경 없는 캐릭터 + 깃발 + 말풍선) |
 | `src/components/Common.tsx` | SectionTitle, Logo, Pin, WeatherIcon, TrustBadges |
 | `public/photos/` | 평창 실제 사진 (Wikimedia Commons, CC). 출처는 `src/credits.json` → 푸터에 자동 표기 |
 
 ## 규칙
 - 교통·기온 등 **사실 정보는 지어내지 말 것**. 바꿀 때는 출처 확인 후 `content.ts`에 반영
 - 사진 교체 시 같은 파일명으로 덮어쓰기. 새 CC 사진을 쓰면 `credits.json`에 출처 추가 (팀이 직접 찍은 사진이면 credits에서 해당 항목 삭제)
-- 사람 리뷰는 실제 인터뷰 발췌만 사용 (가짜 사람 후기 금지). 웃긴 후기는 누가 봐도 사람이 아닌 리뷰어(양·사물·마스코트)만, "가상 후기 · 사람 아님" 표시 (`content.ts` REVIEWS의 kind). 면세점 상품평 `GOODS_REVIEWS`도 같은 규칙 (리뷰어 = 사물·동물, 판매자 답변 = 화난 평치양)
+- 사람 리뷰는 실제 인터뷰 발췌만 사용 (가짜 사람 후기 금지). 웃긴 후기는 누가 봐도 사람이 아닌 리뷰어(양·사물·마스코트)만, "가상 후기 · 사람 아님" 표시 (`content.ts` REVIEWS의 kind). 면세점 상품평 `GOODS_REVIEWS`도 같은 규칙 (리뷰어 = 사물·동물, 판매자 답변 = 화난 평ㅊ양)
 - 푸터의 "실존하지 않는 가상 여행사 · 실제 예약·결제 안 됨" 고지는 지우지 말 것. 단 사이트 문구에 "과제", "추후 안내", "준비 중" 같은 말은 쓰지 않음 (2026-11-30 결정)
 - 교통 예매 버튼: KTX는 네이버 기차 조회(청량리→평창 선택된 채로 열림). 티머니 시외버스는 외부에서 구간을 미리 넣을 수 없어 "동서울 → 장평 선택" 안내만
 
 ## 남은 작업 (TODO)
 - [x] 곤드레곤 캐릭터 삭제 (마스코트는 하나)
-- [x] 마스코트 표기 확정: **평치양** (2026-11-23 성민 피드백) → `config.ts`의 `MASCOT_NAME`. 캐릭터 이미지 `public/characters/`
+- [x] 마스코트 표기 확정: **평ㅊ양** (2026-11-23 성민 피드백) → `config.ts`의 `MASCOT_NAME`. 캐릭터 이미지 `public/characters/`
 - [x] 아리 홈쇼핑 영상 유튜브 ID → `config.ts`의 `HOMESHOPPING_VIDEO_ID` (유튜브 공개 범위가 '일부 공개' 이상이어야 재생됨, 비공개면 안 나옴)
 - [x] 피그마 반영 (홈쇼핑 영상, 투어 코스, 코스 상세, 코스 선택, 발권 애니메이션) — 피그마 https://www.figma.com/design/F172HJ7ss055cTetZwdlPh
 - [x] 굿즈샵 (목록·상세·장바구니·영수증)
@@ -66,7 +66,7 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 - [ ] 굿즈 실제 가격 확정 → `content.ts`의 `GOODS` price
 - [ ] 인스타 @pyeongs_tour 공개 계정으로 전환 (비공개면 사이트에서 들어가도 게시물 안 보임)
 - [x] 굿즈: 성민 시안 9종 반영 (public/goods/)
-- [x] 평치양 캐릭터 = 인형 시안 사진 (`config.ts` CHARACTER_IMAGES)
+- [x] 평ㅊ양 캐릭터 = 인형 시안 사진 (`config.ts` CHARACTER_IMAGES)
 - [ ] 곤드레밥 실제 사진 (지금은 말린 곤드레 나물)
 - [ ] 실제 사진으로 교체 (참고용 풍경 사진 쓰는 투어: 선자령·치즈체험·배추농원·육백마지기, 썰매는 겨울 사진) → 같은 파일명으로 덮어쓰고 photoNote 지우기
 - [x] 첫 화면 가볍게: 코스 상세·투어·면세점·발권 화면·카카오맵은 들어갈 때 불러옴 (App.tsx lazy)

@@ -18,7 +18,7 @@ const go = (to: string) => (e: MouseEvent) => {
 export function TourMap() {
   return (
     <section id="map" className="scroll-mt-[90px] px-4 py-20">
-      <SectionTitle blue="평스위스" black="지도" blueFirst sub="평스위스 한눈에 보기 (이번엔 축척 지킴)" />
+      <SectionTitle blue="평스위스" black="지도" blueFirst sub="평스위스 한눈에 보기 · 이번엔 축척 지킴" />
       <Suspense fallback={<div className="min-h-[380px] border border-line bg-panel lg:min-h-[560px]" />}>
         <KakaoTourMap fallback={<IllustratedMap onPin={(t) => navigate(`/spot/${t.id}`)} />} />
       </Suspense>
@@ -87,7 +87,7 @@ export function Partners() {
   const logos = [...PARTNERS, ...PARTNERS];
   return (
     <section className="overflow-hidden py-16">
-      <SectionTitle black="공식(?)" blue="협찬사" />
+      <SectionTitle black="공식" blue="협찬사" />
       <div className="marquee-track flex w-max items-center gap-16">
         {logos.map((p, i) => (
           <PartnerLogo key={i} name={p.name} logo={p.logo} />
@@ -299,11 +299,11 @@ export function Footer() {
           @{INSTAGRAM_ID}
         </a>
       )}
-      <p className="mt-4 text-[13px] text-navy">© 2026 평스투어. 모든 권리 보유 (아마도).</p>
+      <p className="mt-4 text-[13px] text-navy">© 2026 평스투어. 모든 권리 보유, 아마도.</p>
       <p className="mx-auto mt-6 max-w-3xl text-[12px] leading-relaxed text-gray-500">{FOOTER.disclaimer}</p>
       {FOOTER.team && <p className="mt-2 text-[11px] text-gray-500">{FOOTER.team}</p>}
       <details className="mx-auto mt-6 max-w-3xl text-left text-[11px] text-gray-500">
-        <summary className="cursor-pointer text-center">사진 출처 (Wikimedia Commons)</summary>
+        <summary className="cursor-pointer text-center">사진 출처 · Wikimedia Commons</summary>
         <ul className="mt-2 space-y-0.5">
           {credits.map((c) => (
             <li key={c.file}>

@@ -67,7 +67,7 @@ function Stars({ g }: { g: Goods }) {
   const s = stars(g);
   return (
     <span className="flex items-center gap-1 text-[11px] text-gray-500" aria-label={`별점 ${s}점, 상품평 ${reviewCount(g)}개`}>
-      <StarRow value={s} />({reviewCount(g)})
+      <StarRow value={s} /> {reviewCount(g)}
     </span>
   );
 }
@@ -158,7 +158,7 @@ export function ShopPage() {
 
   return (
     <div className="px-4 pb-24 pt-10">
-      <Crumbs here="(직구) 면세점" />
+      <Crumbs here="직구 면세점" />
       <div className="mt-6">
         <SectionTitle black={SHOP.title} blue={SHOP.accent} sub={SHOP.sub} />
       </div>
@@ -274,7 +274,7 @@ export function ShopPage() {
           ))}
         </div>
         {list.length === 0 && (
-          <p className="py-16 text-center text-[14px] text-gray-500">{q.trim() ? `'${q.trim()}'은(는) 진짜 스위스에만 있어요. 평창 굿즈로 다시 검색해 보세요.` : '이 카테고리에는 판매 중인 굿즈가 없어요.'}</p>
+          <p className="py-16 text-center text-[14px] text-gray-500">{q.trim() ? `'${q.trim()}' 같은 건 진짜 스위스에만 있어요. 평창 굿즈로 다시 검색해 보세요.` : '이 카테고리에는 판매 중인 굿즈가 없어요.'}</p>
         )}
       </div>
     </div>
@@ -291,7 +291,7 @@ function Crumbs({ here, mid }: { here: string; mid?: boolean }) {
       {mid && (
         <>
           <a href="/duty-free" onClick={(e) => (e.preventDefault(), navigate('/duty-free'))} className="hover:text-brand">
-            (직구) 면세점
+            직구 면세점
           </a>
           <ChevronRight size={12} />
         </>
@@ -378,7 +378,7 @@ function ReviewsPanel({ g }: { g: Goods }) {
         </ul>
       </div>
       <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-[12px] text-gray-500">※ 평스 면세점은 사람이 아닌 고객님들의 후기만 받습니다. (가상 후기)</p>
+        <p className="text-[12px] text-gray-500">※ 평스 면세점은 사람이 아닌 고객님들의 후기만 받습니다. 가상 후기</p>
         <div className="flex gap-1 text-[12px] font-semibold">
           {(
             [
@@ -480,7 +480,7 @@ export function GoodsDetail({ g }: { g: Goods }) {
               </p>
               <p className="mt-0.5 text-gray-600">{P.arriveDetail}</p>
               <p className="mt-1 text-[12px] text-gray-500">
-                <b className="italic text-[#0a6fd6]">{P.member}</b> 추가 할인 0원 (원래 싸서) · {P.seller}
+                <b className="italic text-[#0a6fd6]">{P.member}</b> 추가 할인 0원, 원래 싸서 · {P.seller}
               </p>
             </div>
           </div>
@@ -511,13 +511,13 @@ export function GoodsDetail({ g }: { g: Goods }) {
             <span className="text-[14px] font-semibold text-gray-600">총 상품 금액</span>
             <span className="text-right">
               <b className="text-[22px] text-[#e60023]">{won(unit * qty)}</b>
-              <span className="block text-[11px] text-gray-500">(가상 결제)</span>
+              <span className="block text-[11px] text-gray-500">가상 결제</span>
             </span>
           </div>
 
           {g.soldOut ? (
             <button disabled className="mt-4 h-[50px] w-full rounded-md bg-gray-300 text-[16px] font-bold text-white">
-              품절 (너무 정직해서)
+              품절 · 너무 정직해서
             </button>
           ) : (
             <div className="mt-4 grid grid-cols-2 gap-2">
@@ -545,7 +545,7 @@ export function GoodsDetail({ g }: { g: Goods }) {
           {(
             [
               ['desc', '상품 설명'],
-              ['review', `상품평 (${reviewCount(g)})`],
+              ['review', `상품평 ${reviewCount(g)}`],
               ['ship', '배송 / 교환'],
             ] as const
           ).map(([k, label]) => (

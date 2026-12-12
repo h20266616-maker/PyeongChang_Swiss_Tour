@@ -42,7 +42,7 @@ export default function HomeShopping() {
             />
           ) : (
             <>
-              <img src={photo(H.poster)} alt="대관령 양떼목장 초원 (방송 썸네일)" className="absolute inset-0 h-full w-full object-cover" />
+              <img src={photo(H.poster)} alt="대관령 양떼목장 초원 방송 썸네일" className="absolute inset-0 h-full w-full object-cover" />
               <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-transparent to-black/40" />
               <button
                 onClick={() => setMsg(true)}

@@ -39,7 +39,7 @@ export default function CoursePage({ course, onBook }: { course: Course; onBook:
   }, [course.id]);
 
   const basic: [string, string][] = [
-    ['상품가격', `1인 ${course.priceOrig} → ${course.price} (${course.discount})`],
+    ['상품가격', `1인 ${course.priceOrig} → ${course.price} · ${course.discount}`],
     ['출발지', course.origin],
     ['여행기간', course.period],
     ['여행지', course.places],
@@ -162,7 +162,7 @@ export default function CoursePage({ course, onBook }: { course: Course; onBook:
         </Sec>
 
         {/* 상품 특장점: 동선 */}
-        <Sec id="sec-feature" title="상품 특장점" sub="한 번의 버스로 평창(=스위스) 핵심만. 동선 그대로 따라가세요.">
+        <Sec id="sec-feature" title="상품 특장점" sub="한 번의 버스로 평창, 아니 스위스 핵심만. 동선 그대로 따라가세요.">
           <ol className="flex flex-wrap items-center gap-y-2 text-[13px] font-semibold">
             {course.route.map((r, k) => (
               <li key={k} className="flex items-center">
@@ -195,7 +195,7 @@ export default function CoursePage({ course, onBook }: { course: Course; onBook:
         </Sec>
 
         {/* 시즌 한정 */}
-        <Sec id="sec-season" title="시즌 한정 추가 일정" sub="출발 시기에 맞으면 자동으로 추가됩니다 (두 코스 공통).">
+        <Sec id="sec-season" title="시즌 한정 추가 일정" sub="출발 시기에 맞으면 자동으로 추가됩니다. 두 코스 공통.">
           <div className="grid gap-4 sm:grid-cols-3">
             {SEASON_EXTRAS.map((s) => (
               <div key={s.when} className="card-shadow overflow-hidden bg-panel">

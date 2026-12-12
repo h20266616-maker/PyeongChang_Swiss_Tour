@@ -41,7 +41,7 @@ export default function SpotPage({ t, onBook }: { t: Tour; onBook: (id: CourseId
           <p className="mt-3 text-[13px] font-semibold tracking-[0.45em]">가이드 · {t.guide}</p>
           <p className="mt-4 max-w-[460px] whitespace-pre-line text-[15px] font-medium text-gray-700">{t.blurb}</p>
         </div>
-        {/* 오늘의 가이드 평치양 (현장에 서 있는 것처럼) */}
+        {/* 오늘의 가이드 평ㅊ양 (현장에 서 있는 것처럼) */}
         <div className="absolute bottom-[5%] right-[6%] h-[38%] md:right-[12%] md:h-[58%]">
           <GuideSheep say={t.bubble} className="h-full" bubbleClassName="hidden md:block" />
         </div>

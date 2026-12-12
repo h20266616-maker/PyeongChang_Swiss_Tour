@@ -124,7 +124,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
 export function CartButton() {
   const { count, setOpen } = useCart();
   return (
-    <button onClick={() => setOpen(true)} aria-label={`장바구니 (${count}개)`} className="relative p-1.5 text-navy hover:text-brand">
+    <button onClick={() => setOpen(true)} aria-label={`장바구니 ${count}개`} className="relative p-1.5 text-navy hover:text-brand">
       <ShoppingCart size={24} />
       {count > 0 && (
         <span className="absolute -right-1 -top-1 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-[#e60023] px-1 text-[11px] font-bold text-white">
@@ -176,7 +176,7 @@ function CartDrawer() {
               <div className="flex flex-1 flex-col items-center justify-center gap-2 px-6 text-center text-gray-500">
                 <ShoppingCart size={40} className="text-gray-300" />
                 <p className="text-[14px] font-semibold">장바구니가 비어 있어요</p>
-                <p className="text-[12px]">스위스(같은 평창) 굿즈를 담아보세요.</p>
+                <p className="text-[12px]">스위스 같은 평창 굿즈를 담아보세요.</p>
               </div>
             ) : (
               <ul className="flex-1 divide-y divide-line overflow-y-auto px-5">
@@ -204,7 +204,7 @@ function CartDrawer() {
                 <span className="text-[14px] font-semibold text-gray-600">총 결제 금액</span>
                 <span className="text-right">
                   <b className="text-[22px] text-[#e60023]">{won(total)}</b>
-                  <span className="block text-[11px] text-gray-500">(가상 결제)</span>
+                  <span className="block text-[11px] text-gray-500">가상 결제</span>
                 </span>
               </div>
               <button disabled={!priced.length} onClick={() => checkout(lines, true)} className="btn-orange mt-3 h-[48px] w-full text-[16px] disabled:opacity-50">
@@ -269,7 +269,7 @@ function Receipt({ r, onClose }: { r: { lines: PricedLine[]; no: string; at: str
       >
         <div className="bg-white px-6 pb-6 pt-7 font-mono text-[13px] text-[#222] shadow-2xl">
           <p className="text-center font-sans text-[12px] font-bold tracking-[0.3em] text-brand">평스 면세점</p>
-          <p className="mt-1 text-center font-sans text-[22px] font-extrabold">결제 완료(?)</p>
+          <p className="mt-1 text-center font-sans text-[22px] font-extrabold">결제 완료</p>
           <p className="mt-1 text-center text-[11px] text-gray-500">
             {r.at} · No. {r.no}
           </p>
@@ -299,11 +299,11 @@ function Receipt({ r, onClose }: { r: { lines: PricedLine[]; no: string; at: str
           </div>
           <div className="mt-1 flex justify-between text-[11px] text-gray-500">
             <span>결제 상태</span>
-            <span>가상 (실제 결제 없음)</span>
+            <span>가상 · 실제 결제 없음</span>
           </div>
           <div className="flex justify-between text-[11px] text-gray-500">
             <span>결제수단</span>
-            <span>평스페이 (가상)</span>
+            <span>평스페이 · 가상</span>
           </div>
           <div className="relative mt-5 flex items-center justify-center">
             <span className="-rotate-6 rounded border-[3px] border-[#d6001c] px-3 py-1 font-sans text-[15px] font-black tracking-wider text-[#d6001c] opacity-85">
