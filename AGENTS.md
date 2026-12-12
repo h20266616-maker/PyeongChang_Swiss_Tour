@@ -57,7 +57,7 @@ React 19 · TypeScript · Vite 6 · Tailwind v4 (`@tailwindcss/vite`) · motion 
 - [x] 숙소·치즈·배추 확정 (평창 스위스마을 / 바람마을 치즈체험장 / 대관령 수레마을)
 - [x] 교통 시간표·요금 재확인 (2026-11-30 조회: KTX 청량리→평창 18,000원 1시간 10~22분 평일 14회·주말 15회 05:27~21:52 / 동서울→장평 전부 우등 17,800원 약 1시간 50분 하루 8회 06:40~20:20 / 발왕산 케이블카 정기휴장 매월 둘째·넷째 월요일)
 - [x] 패키지 이동수단 = 왕복 전용 버스로 통일 (KTX·시외버스는 Travel Info "따로 가는 법")
-- [x] 로고 `public/logo/`: 헤더·푸터·탑승권·가이드 액자 = **logo-sheep.png** (평ㅊ양 배지 + 평스투어 글자, 2026-12-12 시안 C 확정). 평ㅊ양 깃발·파비콘 = logo-icon. 예전 산 아이콘 버전 logo-horizontal / logo-full은 보관만. 캐릭터 원본이 작아(318×420) 인쇄용은 큰 원본 받아서 다시 만들어야 함
+- [x] 로고 `public/logo/`: 헤더·푸터·탑승권·가이드 액자 = **logo-pst.svg** (팀 공식 로고, 전시 사이트 pyeongstour.vercel.app 과 같은 파일, 2026-12-12). 평ㅊ양 깃발·파비콘 = logo-icon. 예전 버전 logo-horizontal / logo-full은 보관만
 - [x] 팀명 쿠팡산 스위스 (구 테무산), 굿즈 가격은 원화로만 표시
 - [x] 인스타 @pyeongs_tour (`config.ts` INSTAGRAM_ID, 2026-11 계정 변경. 예전 @donggyeol_pyeongchang은 없는 계정)
 - [ ] 사용성 평가 구글폼 → `config.ts`의 `EVAL_FORM_URL` (넣으면 우측 하단 "평가하기" 버튼 생김, 비면 숨김)
