@@ -27,12 +27,6 @@ function WoodSign({ text }: { text: string }) {
           <stop offset=".5" stopColor="#8d5c2f" />
           <stop offset="1" stopColor="#6e4522" />
         </linearGradient>
-        <filter id="ws-paint">
-          <feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .965  0 0 0 0 .9  0 0 0 1 0" />
-        </filter>
-        <filter id="ws-paint-shadow">
-          <feColorMatrix type="matrix" values="0 0 0 0 .23  0 0 0 0 .14  0 0 0 0 .06  0 0 0 .55 0" />
-        </filter>
         <filter id="ws-shadow"x="-10%" y="-10%" width="120%" height="140%">
           <feDropShadow dx="2" dy="5" stdDeviation="4" floodColor="#000" floodOpacity=".35" />
         </filter>
@@ -58,12 +52,12 @@ function WoodSign({ text }: { text: string }) {
           <path d="M40 100 c 10 -6 22 -6 30 0 c -8 6 -20 6 -30 0z" />
           <path d="M196 92 c 8 -4 16 -4 22 0 c -6 4 -14 4 -22 0z" />
         </g>
-        {/* 평스투어 로고를 흰 페인트로 (청록 로고는 나무 위에서 안 보여서 색만 바꿈) */}
-        <image href={LOGO_IMAGE} x="34" y="76" width="192" height="45" filter="url(#ws-paint-shadow)" aria-label={text} />
-        <image href={LOGO_IMAGE} x="32" y="74" width="192" height="45" filter="url(#ws-paint)" />
+        {/* 판에 붙인 크림색 간판 + 공식 로고 원래 색 그대로 (흰 페인트로 칠하면 양이 뭉개짐) */}
+        <rect x="28" y="64" width="204" height="72" rx="8" fill="#fbf6ea" stroke="#5c3a1b" strokeOpacity=".35" strokeWidth="1.5" />
+        <image href={LOGO_IMAGE} x="40" y="68" width="180" height="64" preserveAspectRatio="xMidYMid meet" aria-label={text} />
         {/* 못 */}
-        <circle cx="130" cy="66" r="3" fill="#2b2b2b" stroke="#9a9a9a" strokeWidth="1" />
-        <circle cx="130" cy="134" r="3" fill="#2b2b2b" stroke="#9a9a9a" strokeWidth="1" />
+        <circle cx="130" cy="60" r="3" fill="#2b2b2b" stroke="#9a9a9a" strokeWidth="1" />
+        <circle cx="130" cy="140" r="3" fill="#2b2b2b" stroke="#9a9a9a" strokeWidth="1" />
       </g>
 
       {/* 기둥 밑을 덮는 풀 */}
