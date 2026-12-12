@@ -261,7 +261,7 @@ export function Polaroids() {
 export function Footer() {
   return (
     <footer className="rounded-t-[60px] bg-[#f3f3f3] px-5 pb-10 pt-12 text-center shadow-[0_-8px_20px_rgba(0,0,0,.05)]">
-      <img src="/logo/logo-pst.svg" alt="평스투어" className="mx-auto mb-8 h-[54px] w-auto md:h-[64px]" />
+      <img src="/logo/logo-pst.png" alt="평스투어" className="mx-auto mb-8 h-[54px] w-auto md:h-[64px]" />
       <nav className="flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px] font-semibold text-navy">
         {NAV.map((n) => (
           <a key={n.href} href={`/${n.href}`} onClick={go(`/${n.href}`)} className="underline">

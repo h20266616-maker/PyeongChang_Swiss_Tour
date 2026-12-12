@@ -24,7 +24,7 @@ export const INSTAGRAM_URL = INSTAGRAM_ID ? `https://www.instagram.com/${INSTAGR
  * 헤더 로고 이미지 (public/logo/). 비워두면 별 + "평스투어" 글자 로고.
  * 다른 버전: logo-horizontal.png(산 아이콘 + 평스투어), logo-full.png(영문+한글), logo-wordmark.png(글자만), logo-icon.png(아이콘만)
  */
-export const LOGO_IMAGE = '/logo/logo-pst.svg'; // 팀 공식 로고 (양 + 평스투어 + 케이블카, 전시 사이트와 동일 SVG)
+export const LOGO_IMAGE = '/logo/logo-pst.png'; // 팀 공식 로고 (양 + 평스투어 + 케이블카, 팀이 보낸 원본 PNG)
 
 /** 은빈 전시용 소개 웹사이트 */
 export const EXHIBIT_SITE_URL = '';

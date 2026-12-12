@@ -60,7 +60,7 @@ export const Ticket = forwardRef<HTMLDivElement, { t: TicketData; stamped: boole
         <div className="flex items-center justify-between bg-gradient-to-r from-[#1f6fb5] to-[#3fc6d8] px-4 py-2 text-white md:px-5">
           <span className="flex items-center gap-2">
             <span className="rounded bg-white px-1.5 py-0.5">
-              <img src="/logo/logo-pst.svg" alt="평스투어" className="h-[26px] w-auto md:h-[28px]" />
+              <img src="/logo/logo-pst.png" alt="평스투어" className="h-[26px] w-auto md:h-[28px]" />
             </span>
             <span className="text-[12px] font-extrabold tracking-wide md:text-[13px]">BOARDING PASS</span>
           </span>
@@ -121,7 +121,7 @@ export const Ticket = forwardRef<HTMLDivElement, { t: TicketData; stamped: boole
       {/* 꼬리표 */}
       <div className="flex flex-col justify-between gap-2 bg-[#dff1fb] px-4 py-3 sm:w-[170px] md:w-[180px]">
         <div>
-          <img src="/logo/logo-pst.svg" alt="평스투어" className="h-[26px] w-auto" />
+          <img src="/logo/logo-pst.png" alt="평스투어" className="h-[26px] w-auto" />
           <p className="mt-1 text-[14px] font-bold">{t.name || '익명의 여행자'}</p>
           <p className="text-[11px] font-semibold text-gray-600">{t.course}</p>
           <p className="text-[11px] font-semibold text-gray-600">{t.date}</p>
@@ -153,7 +153,7 @@ function loadImg(src: string) {
 /** 티켓 이미지를 배경 위에 올린 캔버스 (PDF: 흰 A4 가로, 스토리: 남색 9:16) */
 async function compose(src: string, kind: 'pdf' | 'story', course: string) {
   const img = await loadImg(src);
-  const logo = await loadImg('/logo/logo-pst.svg').catch(() => null);
+  const logo = await loadImg('/logo/logo-pst.png').catch(() => null);
   const [W, H] = kind === 'pdf' ? [2480, 1754] : [1080, 1920];
   const c = document.createElement('canvas');
   c.width = W;
@@ -291,7 +291,7 @@ export function TicketingModal({ t, onClose, onReissue }: { t: TicketData; onClo
       <div className="mx-auto flex min-h-full max-w-[720px] flex-col items-center px-4 pb-10 pt-12">
         <p className="flex items-center gap-2 text-[13px] font-semibold tracking-[0.3em] text-[#9fb3ff]">
           <span className="rounded-md bg-white px-2 py-1">
-            <img src="/logo/logo-pst.svg" alt="평스투어" className="h-[28px] w-auto" />
+            <img src="/logo/logo-pst.png" alt="평스투어" className="h-[28px] w-auto" />
           </span>
           자동발권기
         </p>
